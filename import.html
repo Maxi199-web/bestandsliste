@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daten importieren – Bestandsliste</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#e8ebf6);--zone:light-dark(#eef2ff,#121a33);--line:light-dark(#d6ddf3,#26304f);--mut:light-dark(#566079,#9ba4c2)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:#E9590C;color:#fff;padding:22px 16px}header h1{margin:0 auto;max-width:760px;font:800 32px/1.1 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+.box{background:var(--zone);border-radius:10px;padding:16px;margin:16px 0}
+button,input{font:inherit;color:inherit}button{min-height:44px;padding:8px 18px;border-radius:6px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+button.pri{background:#E9590C;border-color:#E9590C;color:#fff}button:disabled{opacity:.5}
+input[type=file]{min-height:44px;padding:8px;border:1px solid var(--line);border-radius:6px;width:100%;background:var(--bg)}
+table{border-collapse:collapse;width:100%}td{padding:6px 8px;border-bottom:1px solid var(--line)}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.prog{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:12px}.prog i{display:block;height:100%;width:0;background:#E9590C}
+.ok{color:#0f7a43;font-weight:600}.err{color:#b42318;font-weight:600}small{color:var(--mut)}
+</style>
+</head>
+<body>
+<header><h1>Daten importieren</h1></header>
+<main>
+  <p>Spielt die Exportdatei aus der bisherigen Claude-Version einmalig in Firebase ein: Artikel, Lagerräume, Messen, Messestände, Einplanungen, Kunden, Verlauf, Einstellungen und Logo. Vorhandene Einträge mit gleicher Kennung werden überschrieben.</p>
+  <div class="box" id="step1"><b>1. Anmelden</b><p id="who">Bitte als Mitarbeiter anmelden …</p></div>
+  <div class="box" id="step2" hidden>
+    <b>2. Exportdatei wählen</b><p><small>Die Datei <code>bestandsliste-export-….json</code>, die du von Claude bekommen hast. Sie gehört nicht ins GitHub-Repository.</small></p>
+    <input type="file" id="file" accept=".json,application/json">
+    <div id="sum"></div>
+    <p><button class="pri" id="go" disabled>Import starten</button> <span id="msg"></span></p>
+    <div class="prog"><i id="bar"></i></div>
+  </div>
+  <p><a href="./">Zur Bestandsliste</a></p>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app-firebase.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const NAMES={items:'Artikel',pub:'Artikel (Ansicht für Externe)',locs:'Lagerräume und Messen',sets:'Messestände',bk:'Einplanungen',pubres:'Einplanungen (Ansicht für Externe)',kunden:'Kunden',moves:'Verlauf',arch:'Verlaufsarchiv',cfg:'Einstellungen'};
+let DATA=null;
+(async()=>{
+  const db=await window.claude.use('db');if(!db){$('#who').textContent='Firebase ist noch nicht eingerichtet (firebase-config.js).';return}
+  const u=firebase.auth().currentUser;$('#who').innerHTML='<span class="ok">Angemeldet als '+(u?u.email:'?').replace(/</g,'&lt;')+'</span>';$('#step2').hidden=false;
+})();
+$('#file').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;$('#msg').textContent='';
+  try{DATA=JSON.parse(await f.text());if(DATA.format!=='bestandsliste-export')throw new Error('Keine Bestandsliste-Exportdatei');
+    const rows=Object.entries(DATA.collections||{}).map(([c,d])=>`<tr><td>${NAMES[c]||c}</td><td class="n">${Object.keys(d).length}</td></tr>`).join('')+`<tr><td>Bilder</td><td class="n">${Object.keys(DATA.images||{}).length}</td></tr>`;
+    $('#sum').innerHTML=`<p>Exportiert am ${String(DATA.exportiert||'').replace(/</g,'')}:</p><table>${rows}</table>`;$('#go').disabled=false}
+  catch(err){$('#sum').innerHTML='<p class="err">Die Datei konnte nicht gelesen werden: '+String(err.message||err).replace(/</g,'&lt;')+'</p>';$('#go').disabled=true}
+});
+$('#go').addEventListener('click',async()=>{
+  if(!DATA)return;const fs=firebase.firestore(),btn=$('#go');btn.disabled=true;
+  const ops=[];for(const [c,d] of Object.entries(DATA.collections||{}))for(const [id,doc] of Object.entries(d))ops.push(['set',c+'/'+id,doc]);
+  for(const [id,d] of Object.entries(DATA.images||{}))ops.push(['set','img/'+id,{d,t:Date.now()}]);
+  let done=0;try{
+    for(let i=0;i<ops.length;i+=400){const b=fs.batch();for(const [,p,d] of ops.slice(i,i+400))b.set(fs.doc(p),d);await b.commit();done=Math.min(ops.length,i+400);$('#bar').style.width=(done/ops.length*100)+'%';$('#msg').textContent=done+' / '+ops.length}
+    $('#msg').innerHTML='<span class="ok">Fertig: '+ops.length+' Einträge importiert.</span> <a href="./">Zur Bestandsliste</a>'}
+  catch(err){console.error(err);$('#msg').innerHTML='<span class="err">Abgebrochen nach '+done+' Einträgen: '+String(err.code||err.message||err).replace(/</g,'&lt;')+'</span>';btn.disabled=false}
+});
+}
+</script>
+</body>
+</html>

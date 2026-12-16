@@ -1,0 +1,26 @@
+rules_version = '2';
+// Zugriffsregeln für die Bestandsliste.
+// Mitarbeiter = angemeldet, E-Mail bestätigt, Adresse endet auf @nextcom.de
+// Externe (ohne Anmeldung) dürfen nur die freigegebenen Mengen, Bilder und Einstellungen lesen.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function mitarbeiter() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower().matches('.*@(nextcom[.]de)$');
+      // Weitere Endungen so ergänzen: '.*@(nextcom[.]de|andere[.]de)$'
+    }
+
+    // Grundsatz: alles nur für Mitarbeiter
+    match /{sammlung}/{eintrag} {
+      allow read, write: if mitarbeiter();
+    }
+
+    // Öffentlich lesbar für den Externen-Link (Schreiben weiterhin nur Mitarbeiter)
+    match /pub/{eintrag}    { allow read: if true; }
+    match /pubres/{eintrag} { allow read: if true; }
+    match /cfg/{eintrag}    { allow read: if true; }
+    match /img/{eintrag}    { allow read: if true; }
+  }
+}
