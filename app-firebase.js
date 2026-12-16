@@ -92,7 +92,10 @@
   }
 
   // ---------- Schnittstellen wie in der Claude-Version ----------
-  const db = { doc: p => fs.doc(p), collection: p => fs.collection(p) };
+  // Auch reine Statusänderungen melden (Zwischenspeicher → vom Server bestätigt),
+  // sonst bleibt „Evtl. nicht aktuell“ stehen, wenn sich seit dem letzten Besuch nichts geändert hat.
+  const live = r => { const o = r.onSnapshot.bind(r); r.onSnapshot = (...a) => typeof a[0] === 'function' ? o({ includeMetadataChanges: true }, ...a) : o(...a); return r; };
+  const db = { doc: p => live(fs.doc(p)), collection: p => live(fs.collection(p)) };
   const userApi = {
     can: async () => mode === 'staff',
     canEdit: async () => mode === 'staff',

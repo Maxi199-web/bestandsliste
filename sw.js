@@ -1,6 +1,6 @@
 /* Service Worker: macht die App installierbar und startet sie schneller.
    Daten kommen immer live aus Firebase; hier werden nur App-Dateien zwischengespeichert. */
-const VERSION = 'bestand-2026-12-16-1';
+const VERSION = 'bestand-2026-12-17-1';
 const SHELL = ['./', 'index.html', 'app-firebase.js', 'firebase-config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 const CDN = ['www.gstatic.com', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
