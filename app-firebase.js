@@ -25,7 +25,9 @@
   const auth = firebase.auth();
   const fs = firebase.firestore();
   try { fs.settings({ ignoreUndefinedProperties: true, merge: true, experimentalAutoDetectLongPolling: true }); } catch (e) {}
-  fs.enablePersistence({ synchronizeTabs: true }).catch(() => {});
+  // Jeder Tab hält seine eigene Verbindung (kein Teilen zwischen Tabs: ein eingefrorener
+  // Hintergrund-Tab würde sonst die anderen blockieren). Weitere Tabs laufen ohne Offline-Speicher.
+  fs.enablePersistence().catch(() => {});
 
   const isStaff = u => !!u && !!u.email && u.emailVerified && DOMAINS.some(d => u.email.toLowerCase().endsWith('@' + d));
   const domainOk = email => DOMAINS.some(d => String(email || '').toLowerCase().trim().endsWith('@' + d));
@@ -94,7 +96,13 @@
   // ---------- Schnittstellen wie in der Claude-Version ----------
   // Auch reine Statusänderungen melden (Zwischenspeicher → vom Server bestätigt),
   // sonst bleibt „Evtl. nicht aktuell“ stehen, wenn sich seit dem letzten Besuch nichts geändert hat.
-  const live = r => { const o = r.onSnapshot.bind(r); r.onSnapshot = (...a) => typeof a[0] === 'function' ? o({ includeMetadataChanges: true }, ...a) : o(...a); return r; };
+  let fromServer = false;
+  const mark = cb => snap => { if (snap && snap.metadata && !snap.metadata.fromCache) fromServer = true; return cb(snap); };
+  const live = r => { const o = r.onSnapshot.bind(r); r.onSnapshot = (...a) => typeof a[0] === 'function' ? o({ includeMetadataChanges: true }, mark(a[0]), ...a.slice(1)) : o(...a); return r; };
+  // Kommt nach dem Start keine Antwort vom Server, Verbindung einmal neu aufbauen (nach 7 s und 25 s).
+  const kick = () => { if (fromServer || !navigator.onLine || typeof fs.disableNetwork !== 'function') return; fs.disableNetwork().then(() => fs.enableNetwork()).catch(() => {}); };
+  setTimeout(kick, 7000); setTimeout(kick, 25000);
+  addEventListener('online', () => { fromServer = false; setTimeout(kick, 5000); });
   const db = { doc: p => live(fs.doc(p)), collection: p => live(fs.collection(p)) };
   const userApi = {
     can: async () => mode === 'staff',
