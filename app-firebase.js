@@ -24,7 +24,7 @@
   firebase.initializeApp(cfg);
   const auth = firebase.auth();
   const fs = firebase.firestore();
-  try { fs.settings({ ignoreUndefinedProperties: true, merge: true }); } catch (e) {}
+  try { fs.settings({ ignoreUndefinedProperties: true, merge: true, experimentalAutoDetectLongPolling: true }); } catch (e) {}
   fs.enablePersistence({ synchronizeTabs: true }).catch(() => {});
 
   const isStaff = u => !!u && !!u.email && u.emailVerified && DOMAINS.some(d => u.email.toLowerCase().endsWith('@' + d));
