@@ -24,7 +24,7 @@ textarea{min-height:80px;resize:vertical}
 button{min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500}
 button.pri{background:var(--co);border-color:var(--co);color:#fff}button.ghost{background:transparent}button:disabled{opacity:.5;cursor:default}button.sm{min-height:36px;padding:4px 12px}
 :focus-visible{outline:3px solid var(--coi);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px}pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+.wrap{max-width:1520px;margin:0 auto;padding:0 16px}pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 small{color:var(--mut);font-size:13px}.num{text-align:right;font-variant-numeric:tabular-nums}
 body.ro .w{display:none!important}body:not(.ro) .xo{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -54,12 +54,19 @@ nav a[aria-current]{background:var(--bg);color:var(--ink);opacity:1}
 </div></header>
 
 <style>
-.kpis{display:flex;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
-.kpis button{flex:1 1 0;min-width:0;border:0;border-radius:0;background:var(--zone);text-align:left;padding:14px 16px;display:block;min-height:0}
+.kpis{display:flex;background:var(--zone);border-bottom:1px solid var(--line);padding-inline:max(0px,calc((100% - 1520px)/2))}
+.kpis button{flex:1 1 0;min-width:0;border:0;border-inline-end:1px solid var(--line);border-radius:0;background:var(--zone);text-align:left;padding:14px 16px;display:block;min-height:0}
 .kpis b{display:block;font:600 28px/1.1 "Space Grotesk",sans-serif}.kpis span{font-size:13px;color:var(--mut)}.kpis .rp b{color:var(--rep)}
 @media(max-width:600px){.kpis{flex-wrap:wrap}.kpis button{flex:1 1 40%}}
-.kpis .lo b{color:var(--warn)}
+.kpis .lo b{color:var(--warn)}.kpis button:last-of-type{border-inline-end:0}
 section.view{display:none;padding:20px 0 48px}section.view.on{display:block}
+#side{display:none}
+@media(min-width:1100px){body:not(.ro) #v-bestand.on{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}body:not(.ro) #side{display:block;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}body:not(.ro) #retBanner{display:none}body:not(.ro) #v-bestand .bar>*{flex-basis:120px}body:not(.ro) #v-bestand .bar .grow{flex-basis:200px}body:not(.ro) #v-bestand .bar button,body:not(.ro) #v-bestand .bar .vt{flex:0 0 auto}}
+#side .card{background:var(--zone);border-radius:10px;padding:14px 14px 10px;margin-bottom:16px}#side h2{font:600 17px/1.2 "Space Grotesk",sans-serif;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline}#side h2 small{font:400 13px Inter,sans-serif}
+#side .si{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:9px 2px;min-height:0;font:inherit;color:inherit;cursor:pointer}#side .si:first-of-type{border-top:0}#side .si:hover{background:var(--bg)}
+#side .si .n{flex:none;min-width:30px;height:30px;padding:0 6px;border-radius:99px;display:grid;place-items:center;font:600 14px "Space Grotesk",sans-serif;color:#fff;background:var(--mut)}#side .si .n.b{background:var(--warn)}#side .si .n.r{background:var(--rep)}#side .si .n.mi{background:light-dark(#7a1fa2,#b06ad0)}#side .si .n.co{background:var(--co)}
+#side .si span{min-width:0}#side .si b{display:block;font-weight:600;font-size:14px;line-height:1.25}#side .si small{display:block;font-size:12px;line-height:1.3}
+#side .ev{border-left:5px solid var(--k);padding-left:10px}#side .ev>span{flex:1}#side .evh{display:flex!important;justify-content:space-between;align-items:baseline;gap:8px}#side .evh .when{flex:none;margin:0;font-weight:400}#side .evh .badge{margin:0}#side .done{font-size:14px;color:var(--ok);font-weight:600;margin:0 0 6px}#side .more{background:transparent;border:0;color:var(--coi);padding:6px 0;min-height:0;font-size:13px;text-decoration:underline;cursor:pointer}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
 .bar>*{flex:1 1 160px}.bar .grow{flex:3 1 260px}.bar button{flex:0 0 auto}
 table{width:100%;border-collapse:collapse}
@@ -107,7 +114,6 @@ table.ret tr.ok td{background:light-dark(#eaf7ef,#10281b)}table.ret tr.miss td{b
 </style>
 <div class="kpis">
   <button id="k1" type="button"><b>–</b><span>Artikel</span></button>
-  <button id="k2" type="button"><b>–</b><span>Stück verfügbar</span></button>
   <button id="k3" type="button"><b>–</b><span>Stück im Einsatz</span></button>
   <button id="k4" type="button" class="rp w"><b>–</b><span>Reparaturbedarf</span></button>
   <button id="k5" type="button" class="lo w"><b>–</b><span>Unter Mindestbestand</span></button>
@@ -116,6 +122,8 @@ table.ret tr.ok td{background:light-dark(#eaf7ef,#10281b)}table.ret tr.miss td{b
 <main class="wrap">
 
 <section class="view" id="v-bestand">
+  <aside id="side" class="w" aria-label="Übersicht"></aside>
+  <div class="bmain">
   <div class="bar">
     <input class="grow" id="q" type="search" placeholder="Suchen oder Code scannen (Artikelnr., Name, Barcode)" autocomplete="off" aria-label="Suchen">
     <select id="fKat" aria-label="Kategorie"><option value="">Alle Kategorien</option></select>
@@ -130,6 +138,7 @@ table.ret tr.ok td{background:light-dark(#eaf7ef,#10281b)}table.ret tr.miss td{b
   <div id="retBanner" class="w"></div>
   <div id="tblWrap"></div>
   <div class="selbar w" id="selbar"><span id="selN"></span><button type="button" id="bLabels">QR-Etiketten</button><button type="button" id="bSelClr">Auswahl aufheben</button></div>
+</div>
 </section>
 
 <style>
@@ -320,7 +329,7 @@ td input[type=number]{max-width:90px}
 #tour .tshade{position:absolute;inset:0;background:rgba(6,10,30,.6)}#tour.spot .tshade{background:transparent}
 #tour .tspot{position:fixed;border-radius:10px;box-shadow:0 0 0 4px #fff,0 0 0 9999px rgba(6,10,30,.6);pointer-events:none;transition:all .25s ease;display:none}#tour.spot .tspot{display:block}
 #tour .tpop{position:fixed;width:min(380px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border-radius:12px;padding:18px 18px 14px;box-shadow:0 20px 60px rgba(0,0,0,.4);border-top:6px solid #E9590C}
-#tour .tpop h3{font-size:20px;margin:4px 0 8px}#tour .tpop p{margin:0 0 6px;font-size:15px}#tour .tpop ul{margin:4px 0 6px;padding-left:20px;font-size:15px}#tour .tpop li{margin:2px 0}
+#tour .tpop h3{font-size:20px;margin:4px 0 8px}#tour .tpop p{margin:0 0 6px;font-size:15px}#tour .tpop ul{margin:4px 0 6px;padding-left:20px;font-size:15px}#tour .tpop ol{margin:4px 0 6px;padding-left:20px;font-size:15px}#tour .tpop li{margin:4px 0}
 #tour .tstep{font-size:13px;color:var(--mut);font-weight:600}
 #tour .tdots{display:flex;gap:5px;margin:10px 0 2px}#tour .tdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}#tour .tdots i.on{background:#E9590C}
 #tour .tbar{display:flex;gap:8px;align-items:center;margin-top:12px}#tour .tbar .sp{flex:1}#tour .tbar button{min-height:40px}
@@ -473,7 +482,7 @@ function renderFilters(){const ks=kats(),fk=$('#fKat'),v=fk.value;fk.innerHTML='
     `<optgroup label="Laufende Messen">${events().filter(([,l])=>l.von<=t&&t<=(l.bis||l.von)).map(([id,l])=>opt(id,l.name,lv)).join('')}</optgroup>`;
   $('#itemList').innerHTML=[...S.items.values()].sort((a,b)=>String(a.nr).localeCompare(String(b.nr),'de',{numeric:true})).map(i=>`<option value="${esc(itemLabel(i))}">`).join('')}
 function renderStats(){const r=rows(),K=(id,v)=>$(id+' b').textContent=v;
-  K('#k1',fmt(r.length));K('#k2',fmt(r.reduce((a,x)=>a+x.c.verf,0)));K('#k3',fmt(r.reduce((a,x)=>a+x.c.eins,0)));K('#k4',fmt(r.filter(x=>repNeed(x.c)).length));K('#k5',fmt(r.filter(lowStock).length))}
+  K('#k1',fmt(r.length));K('#k3',fmt(r.reduce((a,x)=>a+x.c.eins,0)));K('#k4',fmt(r.filter(x=>repNeed(x.c)).length));K('#k5',fmt(r.filter(lowStock).length))}
 
 /* ---------- Kalender ---------- */
 function bksOf(mid){return [...S.bk.entries()].filter(([,b])=>b.messe===mid).sort((a,b)=>String(a[1].von).localeCompare(String(b[1].von)))}
@@ -578,6 +587,21 @@ async function saveRet(f,final=true){const bid=dlgId,b=S.bk.get(bid);if(!b)retur
       if(r.m){await logMove({typ:'fehlt',item:r.id,nr:it.nr,name:it.name,qty:r.m,fromN:locName(b.messe),toN:'Fehlt',notiz:note});miss+=r.m}}
     await writeBk(bid,{...b,items:bi,chk,chkNote:note,ret:true,retAt:Date.now()});await logMove({typ:'zur',name:setName(b.stand),qty:bi.reduce((a,x)=>a+(+x.qty||0),0)-miss,fromN:locName(b.messe),toN:'Lager',notiz:[dmg?dmg+' beschädigt':'',miss?miss+(miss===1?' fehlt':' fehlen'):'',note].filter(Boolean).join(' · ')});
     toast('Rückgabe abgeschlossen'+(dmg?' · '+dmg+' beschädigt':'')+(miss?' · '+miss+(miss===1?' fehlt':' fehlen'):''));openMesse(b.messe)}catch(e){fail(e)}}
+function renderSide(){const w=$('#side');if(!w)return;if(S.can===false){w.innerHTML='';return}const t=TODAY(),r=rows();
+  const rets=[...S.bk.entries()].filter(([,b])=>bkStat(b)[0]==='Rückgabe offen').sort((a,b)=>String(a[1].bis).localeCompare(String(b[1].bis)));
+  const over=[...S.bk.entries()].filter(([,b])=>!b.ret&&(b.bis||b.von)>=t).map(([bid,b])=>[bid,b,short(bid,b).length]).filter(x=>x[2]).sort((a,b)=>String(a[1].von).localeCompare(String(b[1].von)));
+  const nRep=r.filter(x=>repNeed(x.c)).length,nF=r.filter(x=>x.c.f>0).length,nMin=r.filter(lowStock).length;
+  const si=(n,cls,title,sub,attr)=>`<button type="button" class="si" ${attr}><i class="n ${cls}">${n}</i><span><b>${title}</b>${sub?`<small>${sub}</small>`:''}</span></button>`;
+  const todo=[...rets.map(([bid,b])=>si('↩','r','Rückgabe-Check: '+esc(locName(b.messe)||'Messe'),esc(setName(b.stand))+' · vorbei seit '+fd(b.bis||b.von)+(b.chk?' · angefangen':''),`data-ret="${esc(bid)}"`)),
+    ...over.map(([bid,b,n])=>si(fmt(n),'b','Engpass: '+esc(locName(b.messe)||'Messe'),n===1?'1 Artikel ist überbucht':n+' Artikel sind überbucht',`data-mid="${esc(b.messe)}"`)),
+    nRep?si(fmt(nRep),'r','Reparaturbedarf',nRep===1?'1 Artikel beschädigt oder in Reparatur':nRep+' Artikel beschädigt oder in Reparatur','data-f="rep"'):'',
+    nF?si(fmt(nF),'mi','Fehlt nach Messe',nF===1?'1 Artikel mit fehlenden Stücken':nF+' Artikel mit fehlenden Stücken','data-f="fehlt"'):'',
+    nMin?si(fmt(nMin),'b','Unter Mindestbestand',nMin===1?'1 Artikel nachbestellen':nMin+' Artikel nachbestellen','data-f="min"'):''].filter(Boolean);
+  const evs=events().filter(([,l])=>l.von&&(l.bis||l.von)>=t).slice(0,5);
+  const evH=evs.map(([id,l])=>{const bs=bksOf(id).filter(([,b])=>!b.ret),pcs=bs.reduce((a,[,b])=>a+bkItems(b).reduce((s2,x)=>s2+(+x.qty||0),0),0),run=l.von<=t,dd=run?0:days(t,l.von)-1,st=bs.map(([,b])=>setName(b.stand)).filter((x,i,a)=>a.indexOf(x)===i).join(', ');
+    return `<button type="button" class="si ev" style="--k:${esc(col(id))}" data-mid="${esc(id)}"><span><b class="evh"><span>${esc(l.name)}</span><small class="when">${run?'<span class="badge r">läuft</span>':dd===1?'morgen':'in '+fmt(dd)+' Tagen'}</small></b><small>${range(l.von,l.bis)}${kundeName(l.kunde)?' · '+esc(kundeName(l.kunde)):''}</small><small>${st?esc(st)+' · ':''}${fmt(pcs)} Stück</small></span></button>`}).join('');
+  w.innerHTML=`<div class="card"><h2>Zu erledigen ${todo.length?`<small>${todo.length}</small>`:''}</h2>${todo.length?todo.join(''):'<p class="done">✓ Alles erledigt</p>'}</div>
+   <div class="card"><h2>Nächste Einsätze</h2>${evH||'<p class="hint" style="margin:0 0 6px">Keine Messe geplant.</p>'}<button type="button" class="more" data-cal>Zum Kalender</button></div>`}
 function renderRetBanner(){const w=$('#retBanner');if(!w)return;if(S.can===false){w.innerHTML='';return}
   const l=[...S.bk.entries()].filter(([,b])=>bkStat(b)[0]==='Rückgabe offen').sort((a,b)=>String(a[1].bis).localeCompare(String(b[1].bis)));
   w.innerHTML=l.length?`<div class="retban"><b>Rückgabe-Check offen</b><span>${l.length===1?'Diese Messe ist vorbei':'Diese Messen sind vorbei'}. Prüfe beim Auspacken, ob alles vollständig und heil zurück ist.</span><div class="row" style="margin:6px 0 0">${l.map(([bid,b])=>`<button type="button" class="sm" data-ret="${esc(bid)}">${esc(locName(b.messe)||'Messe')}${b.stand?' · '+esc(setName(b.stand)):''} <small>bis ${fd(b.bis||b.von)}${b.chk?' · angefangen':''}</small></button>`).join('')}</div></div>`:''}
@@ -701,7 +725,7 @@ async function loadNames(ids){if(!user?.profiles)return;const need=[...new Set(i
   need.forEach(i=>S.names[i]='');try{const ps=await user.profiles(need);need.forEach(i=>S.names[i]=ps?.[i]?.name||'Jemand');renderMoves()}catch(e){}}
 
 function refreshDlg(){if(!$('#dlg').open||document.activeElement?.matches('#dlg input,#dlg select,#dlg textarea'))return;if(dlgKind==='kunden')openKunden();if(dlgKind==='item'&&dlgId)openItem(dlgId,true);if(dlgKind==='messe'&&dlgId)openMesse(dlgId)}
-function renderAll(){S.resT=resOn(TODAY());renderStats();renderFilters();renderTable();renderCal();renderUse();renderSets();renderKats();renderLogo();renderLocs();renderBook(true);renderMoves();renderRetBanner();refreshDlg()}
+function renderAll(){S.resT=resOn(TODAY());renderStats();renderFilters();renderTable();renderCal();renderUse();renderSets();renderKats();renderLogo();renderLocs();renderBook(true);renderMoves();renderRetBanner();renderSide();refreshDlg()}
 
 /* ---------- Artikel-Dialog ---------- */
 function movesFor(id){const m=[...S.moves,...S.older].filter(x=>x.item===id).slice(0,8);
@@ -859,7 +883,9 @@ async function loadArchList(){try{const s=await db.collection('arch').get();$('#
 $('#q').addEventListener('input',()=>{S.show=300;renderTable()});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&S.can!==false){const v=e.target.value.trim();if(findItem(v)||findLoc(v)){e.preventDefault();e.target.value='';handleCode(v,'bestand')}}});
 ['#fKat','#fLoc','#fStat'].forEach(s=>$(s).addEventListener('change',()=>{S.show=300;renderTable()}));
-const kp=v=>{$('#fStat').value=v;go('bestand');renderTable()};$('#k1').onclick=()=>kp('');$('#k2').onclick=()=>kp('verf');$('#k3').onclick=()=>kp('eins');$('#k4').onclick=()=>kp('rep');$('#k5').onclick=()=>kp('min');
+const kp=v=>{$('#fStat').value=v;go('bestand');renderTable()};$('#k1').onclick=()=>kp('');$('#k3').onclick=()=>kp('eins');$('#k4').onclick=()=>kp('rep');$('#k5').onclick=()=>kp('min');
+$('#side').addEventListener('click',e=>{const t=e.target,r=t.closest('[data-ret]');if(r)return openRet(r.dataset.ret);const m=t.closest('[data-mid]');if(m)return openMesse(m.dataset.mid);
+  const f=t.closest('[data-f]');if(f){$('#q').value='';$('#fKat').value='';$('#fLoc').value='';kp(f.dataset.f);$('#tblWrap').scrollIntoView({behavior:'smooth',block:'start'});return}if(t.closest('[data-cal]'))go('kalender')});
 $('#retBanner').addEventListener('click',e=>{const b=e.target.closest('[data-ret]');if(b)openRet(b.dataset.ret)});
 $('#tblWrap').addEventListener('click',e=>{const t=e.target;if(t.closest('[data-go]'))return go(t.closest('[data-go]').dataset.go);if(t.closest('[data-new]'))return openItem(null);
   const kj=t.closest('[data-kj]');if(kj){document.getElementById(kj.dataset.kj)?.scrollIntoView({behavior:'smooth',block:'start'});return}
@@ -971,24 +997,28 @@ $('#fImp').addEventListener('submit',e=>{e.preventDefault();runImport()});
 /* ---------- Tutorial ---------- */
 const TOURS={
  int:[
-  {t:'Willkommen!',b:'<p>Hier verwaltet ihr euer Messematerial: was im Lager ist, was wann auf welcher Messe steht und was repariert werden muss.</p><p>Diese kurze Tour zeigt die Grundfunktionen. Ihr könnt sie jederzeit überspringen und später über „? Tutorial“ oben wieder starten.</p>'},
-  {s:'.kpis',t:'Auf einen Blick',b:'<p>Die Kennzahlen zeigen, wie viele Artikel es gibt, wie viele Stück heute verfügbar und im Einsatz sind, wo Reparaturbedarf besteht und welche Artikel unter ihren Mindestbestand gefallen sind.</p><p>Ein Klick auf eine Zahl filtert die Liste darunter.</p>'},
-  {s:'#v-bestand .bar',t:'Suchen und filtern',b:'<ul><li>Suche nach Name, Artikelnummer (z. B. SM-012) oder Barcode</li><li>Handscanner funktionieren direkt im Suchfeld, „Foto-Scan“ liest Codes per Handyfoto</li><li>Filter nach Kategorie, Ort und Status</li></ul>'},
-  {s:'.vt',t:'Liste oder Kacheln',b:'<p>Hier wechselt ihr zwischen der kompakten Liste und großen Bildkacheln. Die Seite merkt sich eure Wahl.</p><p>Die Liste ist nach Kategorien in Abschnitte geteilt. Über die Knöpfe darüber springt ihr direkt zu einer Kategorie.</p><p>Gelb markierte Artikel sind zu mindestens 50 % im Einsatz.</p>'},
-  {s:'#tblWrap tbody tr[data-id], #tblWrap .tile',t:'Artikel öffnen',b:'<p>Ein Klick auf einen Artikel zeigt alle Details: Bild, Bestand je Lagerraum, Einsatzplan, Reparaturstatus und QR-Code.</p><p>Dort pflegt ihr auch Stammdaten, ladet Bilder hoch und legt einen Mindestbestand fest. Neue Artikel legt ihr über „Neuer Artikel“ an, die Nummer vergibt das System passend zur Kategorie.</p>'},
-  {s:'#nav a[href="#staende"]',t:'Messestände',b:'<p>Jeder Messestand ist ein Ordner mit allen Artikeln, die dafür gebraucht werden, auf Wunsch in Unterordnern wie Möbel oder Technik.</p><p>Beim Anlegen gebt ihr Name, Kunde, Zeitraum und Adresse an. Damit steht der Stand automatisch im Kalender. Artikel fügt ihr per Suche oder „Aus Kategorie wählen“ hinzu.</p><p>„Packliste“ speichert eine Liste zum Ausdrucken, mit Kästchen zum Abhaken beim Packen und bei der Rückgabe.</p>'},
-  {s:'#nav a[href="#kalender"]',t:'Kalender',b:'<ul><li>Alle Messen im Monat, eingefärbt nach Kunde</li><li>Über „Kunden“ legt ihr Kunden mit Farbe an</li><li>„Was ist im Einsatz?“ zeigt für jeden Zeitraum, was unterwegs ist und was frei bleibt</li><li>Nach der Messe prüft ihr im „Rückgabe-Check“, was vollständig, beschädigt oder fehlend zurückkam. Offene Checks erscheinen oben im Bestand.</li></ul>'},
+  {t:'Willkommen!',b:'<p>Hier verwaltet ihr euer Messematerial: was im Lager ist, was wann auf welcher Messe steht, was gepackt, zurückgebracht oder repariert werden muss.</p><p>Die Tour zeigt die wichtigsten Funktionen in gut einer Minute. Ihr könnt sie jederzeit überspringen und später über „? Tutorial“ oben wieder starten.</p>'},
+  {s:'.kpis',t:'Auf einen Blick',b:'<p>Die Kennzahlen zeigen, wie viele Artikel es gibt, wie viele Stück heute im Einsatz sind, wie viele Artikel Reparaturbedarf haben und wie viele unter ihren Mindestbestand gefallen sind.</p><p>Ein Klick auf eine Zahl filtert die Liste darunter.</p>'},
+  {s:'#side, #retBanner',t:'Was ansteht',b:'<p><b>Zu erledigen</b> sammelt alles, was Aufmerksamkeit braucht: offene Rückgabe-Checks, überbuchte Messen, Reparaturbedarf, fehlende Stücke und Artikel unter Mindestbestand.</p><p><b>Nächste Einsätze</b> zeigt die kommenden Messen mit Kunde, Messestand und Stückzahl. Ein Klick führt jeweils direkt hin.</p><p>Auf breiten Bildschirmen steht beides links neben der Liste. Auf kleineren erscheinen offene Rückgabe-Checks als Hinweis über der Liste.</p>'},
+  {s:'#v-bestand .bar',t:'Suchen und filtern',b:'<ul><li>Suche nach Name, Artikelnummer (z. B. SM-012) oder Barcode</li><li>Handscanner funktionieren direkt im Suchfeld, „Foto-Scan“ liest Codes per Handyfoto</li><li>Filter nach Kategorie, Ort und Status, z. B. „fehlt nach Messe“ oder „unter Mindestbestand“</li></ul>'},
+  {s:'.kjump, #tblWrap tr.kh, #tblWrap h3.kh',t:'Nach Kategorien geordnet',b:'<p>Die Liste ist in Abschnitte je Kategorie geteilt, mit Kürzel und Anzahl. Über die Knöpfe oberhalb springt ihr direkt zu einer Kategorie.</p><p>Wählt ihr oben eine einzelne Kategorie, zeigt die Liste nur diese.</p>'},
+  {s:'.vt',t:'Liste oder Kacheln',b:'<p>Hier wechselt ihr zwischen der kompakten Liste und großen Bildkacheln. Die Seite merkt sich eure Wahl.</p><p>Gelb markierte Artikel sind zu mindestens 50 % im Einsatz. Rote und farbige Abzeichen zeigen Schäden, Reparaturen, fehlende Stücke und einen unterschrittenen Mindestbestand.</p>'},
+  {s:'#tblWrap tbody tr[data-id], #tblWrap .tile',t:'Artikel öffnen',b:'<p>Ein Klick auf einen Artikel zeigt alle Details: Bild, Bestand je Lagerraum, Einsatzplan, Reparatur und Fehlbestand sowie den QR-Code.</p><p>Dort pflegt ihr Stammdaten, ladet Bilder hoch und legt einen <b>Mindestbestand</b> fest. Fehlende Stücke meldet ihr dort als „wieder da“ oder bucht sie als Verlust aus.</p><p>Neue Artikel legt ihr über „Neuer Artikel“ an, die Nummer vergibt das System passend zur Kategorie.</p>'},
+  {s:'#nav a[href="#staende"]',t:'Messestände',b:'<p>Jeder Messestand ist ein Ordner mit allen Artikeln, die dafür gebraucht werden, auf Wunsch in Unterordnern wie Möbel oder Technik.</p><p>Beim Anlegen gebt ihr Name, Kunde, Zeitraum und Adresse an. Damit steht der Stand automatisch im Kalender. Artikel fügt ihr per Suche oder „Aus Kategorie wählen“ hinzu.</p>'},
+  {t:'Packen und Rückgabe',b:'<ol><li><b>Packliste:</b> Im Messestand oder in der Einplanung speichert „Packliste“ eine Liste zum Ausdrucken, sortiert nach Unterordner und Lagerplatz, mit Kästchen für „Gepackt“ und „Zurück“.</li><li><b>Rückgabe-Check:</b> Ist die Messe vorbei, tragt ihr beim Auspacken je Artikel ein, wie viele zurück und wie viele beschädigt sind. Was fehlt, rechnet die App aus. Ein Zwischenstand lässt sich speichern.</li><li>Beim Abschließen werden beschädigte Stücke als „beschädigt“ und fehlende als „fehlt“ markiert. Bis sie geklärt sind, zählen sie nicht als verfügbar.</li></ol>'},
+  {s:'#nav a[href="#kalender"]',t:'Kalender',b:'<ul><li>Alle Messen im Monat, eingefärbt nach Kunde, vergangene ausgegraut</li><li>Über „Kunden“ legt ihr Kunden mit Farbe an</li><li>„Was ist im Einsatz?“ zeigt für jeden Zeitraum, was unterwegs ist und was frei bleibt</li><li>In jeder Messe findet ihr die Einplanungen mit Packliste und Rückgabe-Check</li></ul>'},
   {s:'#nav a[href="#lager"]',t:'Lager',b:'<p>Die Lagerräume und alle Bewegungen, die den Bestand selbst ändern: Eingang neuer Ware, Umlagern zwischen Räumen, Abgang und Inventur.</p><p>Jede Buchung landet im Verlauf, mit Person und Zeit.</p>'},
   {s:'#nav a[href="#einst"]',t:'Einstellungen',b:'<p>Hier ändert ihr den Namen der Liste und das Logo und verwaltet die Kategorien mit ihren Kürzeln für die Artikelnummern.</p><p>Unter „Import &amp; Export“ übernehmt ihr Daten aus FileMaker oder speichert den Bestand als CSV.</p>'},
-  {s:'#bTour',t:'Fertig!',b:'<p>Das waren die Grundfunktionen. Über diesen Knopf startet ihr das Tutorial jederzeit wieder.</p>'}],
+  {s:'#bTour',t:'Fertig!',b:'<p>Das waren die wichtigsten Funktionen. Über diesen Knopf startet ihr das Tutorial jederzeit wieder.</p>'}],
  ext:[
   {t:'Willkommen!',b:'<p>Diese Übersicht zeigt, welche Artikel verfügbar und welche gerade im Einsatz sind.</p><p>Die kurze Tour erklärt, wie ihr euch zurechtfindet. Ihr könnt sie jederzeit überspringen.</p>'},
-  {s:'.kpis',t:'Auf einen Blick',b:'<p>Wie viele Artikel es gibt und wie viele Stück heute verfügbar und im Einsatz sind. Ein Klick auf eine Zahl filtert die Liste.</p>'},
+  {s:'.kpis',t:'Auf einen Blick',b:'<p>Wie viele Artikel es gibt und wie viele Stück heute im Einsatz sind. Ein Klick auf eine Zahl filtert die Liste.</p>'},
   {s:'#v-bestand .bar',t:'Suchen und filtern',b:'<p>Sucht nach Name oder Artikelnummer und filtert nach Kategorie oder Status, z. B. nur verfügbare Artikel.</p>'},
+  {s:'.kjump, #tblWrap tr.kh, #tblWrap h3.kh',t:'Nach Kategorien geordnet',b:'<p>Die Liste ist in Abschnitte je Kategorie geteilt. Über die Knöpfe oberhalb springt ihr direkt zu einer Kategorie.</p>'},
   {s:'.vt',t:'Liste oder Kacheln',b:'<p>Wechselt zwischen Liste und großen Bildkacheln. Gelb markierte Artikel sind zu mindestens 50 % im Einsatz.</p>'},
-  {s:'#tblWrap tbody tr[data-id], #tblWrap .tile',t:'Artikel ansehen',b:'<p>Ein Klick auf einen Artikel zeigt sein Bild und die Mengen: gesamt, verfügbar und im Einsatz.</p>'},
+  {s:'#tblWrap tbody tr[data-id], #tblWrap .tile',t:'Artikel ansehen',b:'<p>Bei jedem Artikel seht ihr, wie viele Stück verfügbar, im Einsatz und insgesamt vorhanden sind. Ein Klick zeigt Bild und Mengen groß.</p>'},
   {s:'#bTour',t:'Fertig!',b:'<p>Über diesen Knopf startet ihr das Tutorial jederzeit wieder.</p>'}]};
-const TKEY=()=>'lager.tour.v1.'+(S.can===false?'ext':'int');
+const TKEY=()=>'lager.tour.v2.'+(S.can===false?'ext':'int');
 const tourSeen=()=>{try{return localStorage.getItem(TKEY())==='1'}catch(e){return !!S.tourShown}};
 const tourMark=()=>{S.tourShown=true;try{localStorage.setItem(TKEY(),'1')}catch(e){}};
 let TI=0,TS=null,tPrevFocus=null;
@@ -1029,8 +1059,8 @@ setInterval(()=>{const t=TODAY();if(t!==S.lastDay){S.lastDay=t;renderAll()}},600
   if(S.can!==false){
     db.collection('items').onSnapshot(s=>{S.items=new Map(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata.fromCache){S.fresh=true;clearTimeout(timer);status('Live','live');if(S.can!==null||S.items.size)maybeTour();if(S.can===null&&!S.items.size&&S.pub.size){S.can=false;applyRole();maybeTour();return}}renderAll()},err);
     db.collection('locs').onSnapshot(s=>{S.locs=new Map(s.docs.map(d=>[d.id,d.data()]));renderAll()},err);
-    db.collection('kunden').onSnapshot(s=>{S.kunden=new Map(s.docs.map(d=>[d.id,d.data()]));renderCal();refreshDlg()},err);
-    db.collection('sets').onSnapshot(s=>{S.sets=new Map(s.docs.map(d=>[d.id,d.data()]));renderSets();renderCal()},err);
+    db.collection('kunden').onSnapshot(s=>{S.kunden=new Map(s.docs.map(d=>[d.id,d.data()]));renderCal();renderSide();refreshDlg()},err);
+    db.collection('sets').onSnapshot(s=>{S.sets=new Map(s.docs.map(d=>[d.id,d.data()]));renderSets();renderCal();renderSide()},err);
     db.collection('bk').onSnapshot(s=>{S.bk=new Map(s.docs.map(d=>[d.id,d.data()]));renderAll()},err);
     db.collection('moves').orderBy('t','desc').limit(500).onSnapshot(s=>{S.moves=s.docs.map(d=>({id:d.id,...d.data()}));renderMoves();refreshDlg()},()=>{});loadArchList();
     assets=await claude.use('assets');renderLogo();refreshDlg()}
