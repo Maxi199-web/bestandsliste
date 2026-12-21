@@ -91,7 +91,6 @@ td b{font-weight:600}.big-n{font:600 20px/1 "Space Grotesk",sans-serif}
 .tnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:auto;padding-top:8px}.tnums div{font-size:12px;color:var(--mut)}.tnums b{display:block;font:600 22px/1.1 "Space Grotesk",sans-serif;color:var(--ink)}
 .tile .tb{text-align:center;align-items:center}.tile .tb>div{text-align:center}.tnums{width:100%}.tnums div{text-align:center}
 #tblWrap th.num,#tblWrap td.num{text-align:center}#tblWrap th.num[data-k]::after{content:""}#tblWrap th.num.asc::after{content:" ↑"}#tblWrap th.num.desc::after{content:" ↓"}
-.kjump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.kjump button{display:inline-flex;align-items:center;gap:6px}.kjump small{color:var(--mut)}
 .kc{display:inline-block;font:700 12px/1 "Space Grotesk",sans-serif;letter-spacing:.04em;padding:4px 7px;border-radius:5px;background:var(--co);color:#fff}
 tr.kh td{background:var(--zone);border-bottom:2px solid var(--co);padding:14px 10px 10px;cursor:default}tr.kh:hover td{background:var(--zone)!important}tbody tr.kh:not(:first-child) td{border-top:22px solid var(--bg)}
 .kh b{font:600 19px/1.2 "Space Grotesk",sans-serif;margin:0 10px 0 8px}.kh small{white-space:nowrap}
@@ -134,10 +133,8 @@ table.ret tr.ok td{background:light-dark(#eaf7ef,#10281b)}table.ret tr.miss td{b
     <select id="fStat" aria-label="Status"></select>
     <select id="sortSel" aria-label="Sortieren" hidden><option value="name:1">Name A–Z</option><option value="nr:1">Artikelnr.</option><option value="verf:-1">Verfügbar, meiste zuerst</option><option value="eins:-1">Im Einsatz, meiste zuerst</option><option value="ges:-1">Gesamt, meiste zuerst</option><option value="home:1">Lagerraum</option></select>
     <div class="vt" role="group" aria-label="Ansicht"><button type="button" data-v="list">Liste</button><button type="button" data-v="grid">Kacheln</button></div>
-    <button type="button" id="bPhoto" class="w" title="Code mit der Handykamera fotografieren">Foto-Scan</button>
     <button type="button" class="pri w" id="bNew">Neuer Artikel</button>
   </div>
-  <div class="legend"><span><i></i>mindestens 50 % im Einsatz</span><span class="w"><span class="badge b">beschädigt</span><span class="badge r">in Reparatur</span><span class="badge mi">fehlt nach Messe</span><span class="badge lo">unter Mindestbestand</span></span></div>
   <div id="retBanner" class="w"></div>
   <div id="tblWrap"></div>
   <div class="selbar w" id="selbar"><span id="selN"></span><button type="button" id="bLabels">QR-Etiketten</button><button type="button" id="bSelClr">Auswahl aufheben</button></div>
@@ -230,7 +227,7 @@ form label{display:block;font-size:14px;font-weight:500;margin-bottom:12px}form 
       </div>
       <p class="hint" id="typHint"></p>
       <label>Artikel <small>(tippen, auswählen oder scannen)</small>
-        <span class="inline"><input id="bItem" list="itemList" placeholder="z. B. N-012 oder Stehtisch" required><button type="button" id="bPhoto2">Foto-Scan</button></span>
+        <input id="bItem" list="itemList" placeholder="z. B. N-012 oder Stehtisch" required>
       </label>
       <div class="grid2">
         <label id="lFrom"><span id="fromL">Von</span><select id="bFrom"></select></label>
@@ -343,7 +340,7 @@ td input[type=number]{max-width:90px}
 <dialog id="dlg"><button class="x" type="button" aria-label="Schließen" data-close>×</button><div class="body"></div></dialog>
 <div id="toast" role="status"><span></span><button type="button" hidden>Rückgängig</button></div>
 <datalist id="itemList"></datalist>
-<input type="file" id="camIn" accept="image/*" capture="environment" hidden>
+
 <input type="file" id="imgIn" accept="image/*" hidden>
 <input type="file" id="logoIn" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
 
@@ -466,8 +463,7 @@ function renderTable(){const w=$('#tblWrap'),ro=S.can===false,src=ro?S.pub:S.ite
   const kid=k=>'kat-'+([...String(k)].map(c=>c.codePointAt(0).toString(36)).join('_')||'ohne'),
     khead=k=>`${k?`<span class="kc">${esc(katCode(k))}</span>`:''}<b>${k?esc(k):'Ohne Kategorie'}</b><small>${fmt(cnt.get(k)||0)} Artikel</small>`;
   const vis=a.slice(0,S.show),act=ro?null:activeByItem(),h=(k,l,c='')=>`<th data-k="${k}" class="${c} ${S.sort.k===k?(S.sort.d>0?'asc':'desc'):''}">${l}</th>`;
-  const jump=(grp&&cnt.size>1?`<nav class="kjump" aria-label="Zu Kategorie springen">${[...cnt.keys()].map(k=>`<button type="button" class="sm" data-kj="${kid(k)}">${k?`<span class="kc">${esc(katCode(k))}</span>`:''}${k?esc(k):'Ohne Kategorie'} <small>${fmt(cnt.get(k))}</small></button>`).join('')}</nav>`:'')
-    +(ro?'':S.sort.k==='ord'?(a.length>1?'<p class="ordhint">⠿ Reihenfolge ändern: Artikel mit gedrückter linker Maustaste an die neue Stelle ziehen (innerhalb ihrer Kategorie). Die Artikelnummern werden dabei fortlaufend angepasst.</p>':''):'<p class="ordhint">Sortiert nach Spalte. <button type="button" class="sm" id="ordBack">Zurück zur eigenen Reihenfolge</button> (dort lassen sich Artikel verschieben)</p>');
+  const jump=(ro?'':S.sort.k==='ord'?(a.length>1?'<p class="ordhint">⠿ Reihenfolge ändern: Artikel mit gedrückter linker Maustaste an die neue Stelle ziehen (innerhalb ihrer Kategorie). Die Artikelnummern werden dabei fortlaufend angepasst.</p>':''):'<p class="ordhint">Sortiert nach Spalte. <button type="button" class="sm" id="ordBack">Zurück zur eigenen Reihenfolge</button> (dort lassen sich Artikel verschieben)</p>');
   const more=(a.length>S.show?`<div class="row"><button type="button" id="more">Weitere ${fmt(a.length-S.show)} anzeigen</button></div>`:'')+(!a.length?'<div class="empty"><p>Keine Treffer für diese Filter.</p></div>':'');
   let last=null;const sec=(r,f)=>{const k=r.kat||'';if(!grp||k===last)return '';last=k;return f(k)};
   if(S.view==='grid'){const tiles=vis.map(r=>{const c=r.c;return sec(r,k=>`<h3 class="kh" id="${kid(k)}">${khead(k)}</h3>`)+`<div class="tile ${hot(c)?'hot':''}" data-id="${esc(r.id)}" data-kat="${esc(r.kat||'')}"${dg}>${thumb(r.img,r.name,'timg')}${ro?'':`<input type="checkbox" class="cb tcb" aria-label="Auswählen" ${S.sel.has(r.id)?'checked':''}>`}${hot(c)?'<span class="tflag">≥ 50 % im Einsatz</span>':''}
@@ -604,11 +600,7 @@ function renderSide(){const w=$('#side');if(!w)return;if(S.can===false){w.innerH
     nRep?si(fmt(nRep),'r','Reparaturbedarf',nRep===1?'1 Artikel beschädigt oder in Reparatur':nRep+' Artikel beschädigt oder in Reparatur','data-f="rep"'):'',
     nF?si(fmt(nF),'mi','Fehlt nach Messe',nF===1?'1 Artikel mit fehlenden Stücken':nF+' Artikel mit fehlenden Stücken','data-f="fehlt"'):'',
     nMin?si(fmt(nMin),'b','Unter Mindestbestand',nMin===1?'1 Artikel nachbestellen':nMin+' Artikel nachbestellen','data-f="min"'):''].filter(Boolean);
-  const evs=events().filter(([,l])=>l.von&&(l.bis||l.von)>=t).slice(0,5);
-  const evH=evs.map(([id,l])=>{const bs=bksOf(id).filter(([,b])=>!b.ret),pcs=bs.reduce((a,[,b])=>a+bkItems(b).reduce((s2,x)=>s2+(+x.qty||0),0),0),run=l.von<=t,dd=run?0:days(t,l.von)-1,st=bs.map(([,b])=>setName(b.stand)).filter((x,i,a)=>a.indexOf(x)===i).join(', ');
-    return `<button type="button" class="si ev" style="--k:${esc(col(id))}" data-mid="${esc(id)}"><span><b class="evh"><span>${esc(l.name)}</span><small class="when">${run?'<span class="badge r">läuft</span>':dd===1?'morgen':'in '+fmt(dd)+' Tagen'}</small></b><small>${range(l.von,l.bis)}${kundeName(l.kunde)?' · '+esc(kundeName(l.kunde)):''}</small><small>${st?esc(st)+' · ':''}${fmt(pcs)} Stück</small></span></button>`}).join('');
-  w.innerHTML=`<div class="card"><h2>Zu erledigen ${todo.length?`<small>${todo.length}</small>`:''}</h2>${todo.length?todo.join(''):'<p class="done">✓ Alles erledigt</p>'}</div>
-   <div class="card"><h2>Nächste Einsätze</h2>${evH||'<p class="hint" style="margin:0 0 6px">Keine Messe geplant.</p>'}<button type="button" class="more" data-cal>Zum Kalender</button></div>`}
+  w.innerHTML=`<div class="card"><h2>Zu erledigen ${todo.length?`<small>${todo.length}</small>`:''}</h2>${todo.length?todo.join(''):'<p class="done">✓ Alles erledigt</p>'}</div>`}
 function renderRetBanner(){const w=$('#retBanner');if(!w)return;if(S.can===false){w.innerHTML='';return}
   const l=[...S.bk.entries()].filter(([,b])=>bkStat(b)[0]==='Rückgabe offen').sort((a,b)=>String(a[1].bis).localeCompare(String(b[1].bis)));
   w.innerHTML=l.length?`<div class="retban"><b>Rückgabe-Check offen</b><span>${l.length===1?'Diese Messe ist vorbei':'Diese Messen sind vorbei'}. Prüfe beim Auspacken, ob alles vollständig und heil zurück ist.</span><div class="row" style="margin:6px 0 0">${l.map(([bid,b])=>`<button type="button" class="sm" data-ret="${esc(bid)}">${esc(locName(b.messe)||'Messe')}${b.stand?' · '+esc(setName(b.stand)):''} <small>bis ${fd(b.bis||b.von)}${b.chk?' · angefangen':''}</small></button>`).join('')}</div></div>`:''}
@@ -816,16 +808,10 @@ $('#katWrap').addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.match
 $('#fKatNew').addEventListener('submit',async e=>{e.preventDefault();const k=$('#kNew').value.trim();if(!k)return;if(kats().some(x=>norm(x)===norm(k)))return toast('Kategorie gibt es schon');const code=autoCode(k);if(await saveCfg({kats:[...(S.cfg.kats||[]),k],codes:{...(S.cfg.codes||{}),[k]:code}})){$('#kNew').value='';toast('Kategorie angelegt: '+k+' · Kürzel '+code)}});
 
 /* ---------- Scan ---------- */
-let scanTarget='bestand';
+
 function handleCode(code,where){const iid=findItem(code),lid=iid?null:findLoc(code);
   if(where==='lager'){if(iid){$('#bItem').value=itemLabel(S.items.get(iid));renderBook(true);$('#bQty').focus()}else if(lid&&!isEv(lid)){const typ=$('input[name=typ]:checked').value;(TO[typ]&&(!FROM[typ]||$('#bFrom').value)?$('#bTo'):$('#bFrom')).value=lid}else toast('Code „'+code+'“ unbekannt');return}
   if(iid)openItem(iid);else if(lid){$('#fLoc').value=lid;$('#q').value='';go('bestand');renderTable()}else{$('#q').value=code;renderTable();if(!filtered().length)toast('Code „'+code+'“ unbekannt')}}
-function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)})}
-async function decodeImage(file){const img=await createImageBitmap(file);if('BarcodeDetector' in window){try{const r=await new BarcodeDetector().detect(img);if(r[0])return r[0].rawValue}catch(e){}}
-  if(!window.jsQR)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js');const sc=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*sc;c.height=img.height*sc;
-  const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height);return jsQR(d.data,c.width,c.height)?.data||null}
-$('#camIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;toast('Code wird gelesen …');try{const c=await decodeImage(f);if(c)handleCode(c,scanTarget);else toast('Kein Code erkannt – näher ran und scharf stellen')}catch(err){toast('Bild konnte nicht gelesen werden')}});
-$('#bPhoto').onclick=()=>{scanTarget='bestand';$('#camIn').click()};$('#bPhoto2').onclick=()=>{scanTarget='lager';$('#camIn').click()};
 
 /* ---------- Etiketten & Export ---------- */
 async function saveFile(name,data){if(!dl)dl=await claude.use('downloads');if(!dl){toast('Speichern ist in dieser Ansicht nicht möglich');return false}try{await dl.save({filename:name,data});return true}catch(e){if(e?.code!=='declined')toast('Datei konnte nicht gespeichert werden');return false}}
@@ -915,7 +901,6 @@ async function moveItem(id,target,after){const kat=S.items.get(id)?.kat||'';cons
     const nm=S.items.get(id);if(renum){const changed=ch.filter(([i,,nr])=>nr).length;await logMove({typ:'nr',name:'Reihenfolge „'+kat+'“',qty:changed,fromN:'',toN:'',notiz:`${nm?.name} jetzt ${nm?.nr}; ${changed} Artikelnummern angepasst (${nrOf(1)} bis ${nrOf(list.length)})`}).catch(()=>{});toast(`${nm?.name} ist jetzt ${nm?.nr} · ${changed} Nummern angepasst`)}else if(!kat)toast('Reihenfolge gespeichert')}catch(err){fail(err)}}
 $('#retBanner').addEventListener('click',e=>{const b=e.target.closest('[data-ret]');if(b)openRet(b.dataset.ret)});
 $('#tblWrap').addEventListener('click',e=>{const t=e.target;if(t.closest('[data-go]'))return go(t.closest('[data-go]').dataset.go);if(t.closest('[data-new]'))return openItem(null);
-  const kj=t.closest('[data-kj]');if(kj){document.getElementById(kj.dataset.kj)?.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(t.id==='ordBack'){S.sort={k:'ord',d:1};return renderTable()}
   if(t.id==='more'){S.show+=300;return renderTable()}const th=t.closest('th[data-k]');if(th){const k=th.dataset.k;S.sort=S.sort.k===k?{k,d:-S.sort.d}:{k,d:k==='nr'||k==='name'||k==='home'?1:-1};return renderTable()}
   const tr=t.closest('tr[data-id],.tile[data-id]');if(!tr)return;const id=tr.dataset.id;if(t.classList.contains('cb')){t.checked?S.sel.add(id):S.sel.delete(id);return updSel()}if(t.closest('td.cbc'))return;openItem(id)});
@@ -1028,9 +1013,9 @@ const TOURS={
  int:[
   {t:'Willkommen!',b:'<p>Hier verwaltet ihr euer Messematerial: was im Lager ist, was wann auf welcher Messe steht, was gepackt, zurückgebracht oder repariert werden muss.</p><p>Die Tour zeigt die wichtigsten Funktionen in gut einer Minute. Ihr könnt sie jederzeit überspringen und später über „? Tutorial“ oben wieder starten.</p>'},
   {s:'.kpis',t:'Auf einen Blick',b:'<p>Die Kennzahlen zeigen, wie viele Artikel es gibt, wie viele Stück heute im Einsatz sind, wie viele Artikel Reparaturbedarf haben und wie viele unter ihren Mindestbestand gefallen sind.</p><p>Ein Klick auf eine Zahl filtert die Liste darunter.</p>'},
-  {s:'#side, #retBanner',t:'Was ansteht',b:'<p><b>Zu erledigen</b> sammelt alles, was Aufmerksamkeit braucht: offene Rückgabe-Checks, überbuchte Messen, Reparaturbedarf, fehlende Stücke und Artikel unter Mindestbestand.</p><p><b>Nächste Einsätze</b> zeigt die kommenden Messen mit Kunde, Messestand und Stückzahl. Ein Klick führt jeweils direkt hin.</p><p>Auf breiten Bildschirmen steht beides links neben der Liste. Auf kleineren erscheinen offene Rückgabe-Checks als Hinweis über der Liste.</p>'},
-  {s:'#v-bestand .bar',t:'Suchen und filtern',b:'<ul><li>Suche nach Name, Artikelnummer (z. B. SM-012) oder Barcode</li><li>Handscanner funktionieren direkt im Suchfeld, „Foto-Scan“ liest Codes per Handyfoto</li><li>Filter nach Kategorie, Ort und Status, z. B. „fehlt nach Messe“ oder „unter Mindestbestand“</li></ul>'},
-  {s:'.kjump, #tblWrap tr.kh, #tblWrap h3.kh',t:'Nach Kategorien geordnet',b:'<p>Die Liste ist in Abschnitte je Kategorie geteilt, mit Kürzel und Anzahl. Über die Knöpfe oberhalb springt ihr direkt zu einer Kategorie.</p><p>Wählt ihr oben eine einzelne Kategorie, zeigt die Liste nur diese.</p><p>Die Reihenfolge innerhalb einer Kategorie bestimmt ihr selbst: Artikel mit gedrückter linker Maustaste an die neue Stelle ziehen. Die Artikelnummern passen sich dabei fortlaufend an (SM-001, SM-002 …). Die Reihenfolge gilt für alle, auch für Externe.</p>'},
+  {s:'#side, #retBanner',t:'Was ansteht',b:'<p><b>Zu erledigen</b> sammelt alles, was Aufmerksamkeit braucht: offene Rückgabe-Checks, überbuchte Messen, Reparaturbedarf, fehlende Stücke und Artikel unter Mindestbestand.</p><p>Ein Klick führt jeweils direkt hin. Auf breiten Bildschirmen steht die Liste links neben dem Bestand. Auf kleineren erscheinen offene Rückgabe-Checks als Hinweis über der Liste.</p>'},
+  {s:'#v-bestand .bar',t:'Suchen und filtern',b:'<ul><li>Suche nach Name, Artikelnummer (z. B. SM-012) oder Barcode</li><li>Handscanner funktionieren direkt im Suchfeld</li><li>Filter nach Kategorie, Ort und Status, z. B. „fehlt nach Messe“ oder „unter Mindestbestand“</li></ul>'},
+  {s:'#tblWrap tr.kh, #tblWrap h3.kh',t:'Nach Kategorien geordnet',b:'<p>Die Liste ist in Abschnitte je Kategorie geteilt, mit Kürzel und Anzahl.</p><p>Eine einzelne Kategorie wählt ihr oben im Filter „Kategorie“ aus. Dann zeigt die Liste nur diese.</p><p>Die Reihenfolge innerhalb einer Kategorie bestimmt ihr selbst: Artikel mit gedrückter linker Maustaste an die neue Stelle ziehen. Die Artikelnummern passen sich dabei fortlaufend an (SM-001, SM-002 …). Die Reihenfolge gilt für alle, auch für Externe.</p>'},
   {s:'.vt',t:'Liste oder Kacheln',b:'<p>Hier wechselt ihr zwischen der kompakten Liste und großen Bildkacheln. Die Seite merkt sich eure Wahl.</p><p>Gelb markierte Artikel sind zu mindestens 50 % im Einsatz. Rote und farbige Abzeichen zeigen Schäden, Reparaturen, fehlende Stücke und einen unterschrittenen Mindestbestand.</p>'},
   {s:'#tblWrap tbody tr[data-id], #tblWrap .tile',t:'Artikel öffnen',b:'<p>Ein Klick auf einen Artikel zeigt alle Details: Bild, Bestand je Lagerraum, Einsatzplan, Reparatur und Fehlbestand sowie den QR-Code.</p><p>Dort pflegt ihr Stammdaten, ladet Bilder hoch und legt einen <b>Mindestbestand</b> fest. Fehlende Stücke meldet ihr dort als „wieder da“ oder bucht sie als Verlust aus.</p><p>Mit „‹ Vorheriger“ und „Nächster ›“ oder den Pfeiltasten blättert ihr durch die Artikel, ohne die Ansicht zu schließen.</p><p>Neue Artikel legt ihr über „Neuer Artikel“ an, die Nummer vergibt das System passend zur Kategorie.</p>'},
   {s:'#nav a[href="#staende"]',t:'Messestände',b:'<p>Jeder Messestand ist ein Ordner mit allen Artikeln, die dafür gebraucht werden, auf Wunsch in Unterordnern wie Möbel oder Technik.</p><p>Beim Anlegen gebt ihr Name, Kunde, Zeitraum und Adresse an. Damit steht der Stand automatisch im Kalender. Artikel fügt ihr per Suche oder „Aus Kategorie wählen“ hinzu.</p>'},
@@ -1043,7 +1028,7 @@ const TOURS={
   {t:'Willkommen!',b:'<p>Diese Übersicht zeigt, welche Artikel verfügbar und welche gerade im Einsatz sind.</p><p>Die kurze Tour erklärt, wie ihr euch zurechtfindet. Ihr könnt sie jederzeit überspringen.</p>'},
   {s:'.kpis',t:'Auf einen Blick',b:'<p>Wie viele Artikel es gibt und wie viele Stück heute im Einsatz sind. Ein Klick auf eine Zahl filtert die Liste.</p>'},
   {s:'#v-bestand .bar',t:'Suchen und filtern',b:'<p>Sucht nach Name oder Artikelnummer und filtert nach Kategorie oder Status, z. B. nur verfügbare Artikel.</p>'},
-  {s:'.kjump, #tblWrap tr.kh, #tblWrap h3.kh',t:'Nach Kategorien geordnet',b:'<p>Die Liste ist in Abschnitte je Kategorie geteilt. Über die Knöpfe oberhalb springt ihr direkt zu einer Kategorie.</p>'},
+  {s:'#tblWrap tr.kh, #tblWrap h3.kh',t:'Nach Kategorien geordnet',b:'<p>Die Liste ist in Abschnitte je Kategorie geteilt. Eine einzelne Kategorie wählt ihr oben im Filter „Kategorie“ aus.</p>'},
   {s:'.vt',t:'Liste oder Kacheln',b:'<p>Wechselt zwischen Liste und großen Bildkacheln. Gelb markierte Artikel sind zu mindestens 50 % im Einsatz.</p>'},
   {s:'#tblWrap tbody tr[data-id], #tblWrap .tile',t:'Artikel ansehen',b:'<p>Bei jedem Artikel seht ihr, wie viele Stück verfügbar, im Einsatz und insgesamt vorhanden sind. Ein Klick zeigt Bild und Mengen groß. Mit den Pfeilen oben blättert ihr zum nächsten Artikel.</p>'},
   {s:'#bTour',t:'Fertig!',b:'<p>Über diesen Knopf startet ihr das Tutorial jederzeit wieder.</p>'}]};
