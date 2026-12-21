@@ -49,7 +49,7 @@ nav a[aria-current]{background:var(--bg);color:var(--ink);opacity:1}
   <div><div class="brand"><img id="logo" alt="Logo" hidden onerror="this.hidden=true"><h1 id="appTitle">Bestandsliste Next</h1></div><p class="w">Messematerial im Blick: was im Lager ist, was wann auf welcher Messe ist, was in Reparatur ist.</p><p class="xo">Übersicht, wie viele Artikel verfügbar und wie viele im Einsatz sind.</p></div>
   <div class="meta"><button type="button" class="chip tbtn" id="bTour" title="Kurze Einführung in die Seite">? Tutorial</button><span class="chip" id="role">Rolle wird geprüft</span><span class="chip" id="stat"><i></i><span>Verbinde …</span></span></div>
   <nav id="nav">
-    <a href="#bestand">Bestand</a><a href="#kalender" class="w">Kalender</a><a href="#staende" class="w">Messestände</a><a href="#lager" class="w">Lager</a><a href="#verlauf" class="w">Verlauf</a><a href="#import" class="w">Import &amp; Export</a><a href="#einst" class="w">Einstellungen</a>
+    <a href="#bestand">Bestand</a><a href="#kalender" class="w">Kalender</a><a href="#lager" class="w">Lager</a><a href="#verlauf" class="w">Verlauf</a><a href="#import" class="w">Import &amp; Export</a><a href="#einst" class="w">Einstellungen</a>
   </nav>
 </div></header>
 
@@ -166,18 +166,22 @@ table.ret tr.ok td{background:light-dark(#eaf7ef,#10281b)}table.ret tr.miss td{b
 .kchip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px 3px 8px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:0;vertical-align:middle}.kchip::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--k,var(--mut))}.kchip.all::before{display:none}
 button.kchip{min-height:34px;cursor:pointer}button.kchip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .mrow h3 .kchip{font-family:Inter,sans-serif;font-size:12px;margin-left:6px}
+.mlh{font-size:16px;margin:18px 0 8px;color:var(--mut);font-weight:600}.mlh small{font-weight:400}#setWrap tr.short td{background:light-dark(#fdecea,#3a1512)}
 .mrow .bar6{align-self:stretch;border-radius:3px;background:var(--c)}.mrow h3{font-size:18px}
 </style>
 <section class="view w" id="v-kalender">
-  <div class="calbar"><button type="button" id="cPrev" aria-label="Vorheriger Monat">‹</button><h2 id="cTitle"></h2><button type="button" id="cNext" aria-label="Nächster Monat">›</button><button type="button" class="ghost" id="cToday">Heute</button><button type="button" class="ghost" id="cKunden">Kunden</button><input type="month" id="cJump" aria-label="Zu Monat springen" title="Zu Monat springen" style="width:auto"><span style="flex:1"></span><button type="button" class="pri" id="cNew" title="Messen entstehen über Messestände">Neuer Messestand</button></div>
+  <div id="setWrap"></div>
+  <div id="calMain">
+  <div class="calbar"><button type="button" id="cPrev" aria-label="Vorheriger Monat">‹</button><h2 id="cTitle"></h2><button type="button" id="cNext" aria-label="Nächster Monat">›</button><button type="button" class="ghost" id="cToday">Heute</button><button type="button" class="ghost" id="cKunden">Kunden</button><input type="month" id="cJump" aria-label="Zu Monat springen" title="Zu Monat springen" style="width:auto"><span style="flex:1"></span><button type="button" class="pri" id="cNew">Neue Messe</button></div>
   <div class="klegend" id="kLegend"></div>
   <div class="cal" id="cal"></div>
-  <div class="mlist"><div class="lhead"><h2 id="mlTitle">Messen in diesem Monat</h2></div><div id="mList"></div></div>
+  <div class="mlist"><div class="lhead"><h2 id="mlTitle">Alle Messen</h2></div><div id="mList"></div></div>
   <div class="usebox" id="useBox">
     <div class="lhead"><h2>Was ist im Einsatz?</h2></div>
     <p class="hint" style="margin-top:-6px">Wähle einen Zeitraum, auch weit in der Zukunft. Du siehst, welche Artikel dann eingeplant sind, wie viele höchstens gleichzeitig unterwegs sind und wie viele frei bleiben.</p>
     <div class="bar ubar"><label>von<input type="date" id="uVon"></label><label>bis<input type="date" id="uBis"></label><button type="button" class="ghost" data-u="7">Nächste 7 Tage</button><button type="button" class="ghost" data-u="30">Nächste 30 Tage</button><button type="button" class="ghost" data-u="m">Angezeigter Monat</button></div>
     <div id="uOut"></div>
+  </div>
   </div>
 </section>
 
@@ -194,7 +198,7 @@ button.kchip{min-height:34px;cursor:pointer}button.kchip.on{background:var(--ink
 .sub>header .ic{width:22px;height:16px;border-radius:2px 4px 4px 4px;background:var(--yb);position:relative;flex:none}.sub>header .ic::before{content:"";position:absolute;top:-4px;left:0;width:10px;height:5px;background:var(--yb);border-radius:2px 2px 0 0}
 .sub table td{padding:8px 10px}.sub.pick{border-color:var(--co);border-width:2px}.sub.pick>header{background:var(--co);color:#fff}.sub.pick>header small{color:#dfe6ff}.sub.pick>header button{color:#fff;border-color:#fff}.sub input[type=number]{max-width:90px}.sub select{max-width:200px}
 </style>
-<section class="view w" id="v-staende"><div id="setWrap"></div></section>
+
 
 <style>
 .book{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px}
@@ -220,7 +224,7 @@ form label{display:block;font-size:14px;font-weight:500;margin-bottom:12px}form 
   <div id="roomWrap"></div>
   
   <div class="lhead"><h2>Lagerbewegung</h2></div>
-  <p class="hint" style="margin-top:-6px">Für Messen plant ihr Messestände im Kalender. Hier bucht ihr alles, was den Lagerbestand selbst ändert.</p>
+  <p class="hint" style="margin-top:-6px">Messen und ihre Artikel plant ihr im Kalender. Hier bucht ihr alles, was den Lagerbestand selbst ändert.</p>
   <div class="book">
     <form id="fBook" autocomplete="off">
       <div class="seg" role="radiogroup" aria-label="Buchungsart">
@@ -250,7 +254,7 @@ form label{display:block;font-size:14px;font-weight:500;margin-bottom:12px}form 
 
 <section class="view w" id="v-verlauf">
   <div class="bar">
-    <input class="grow" id="hQ" type="search" placeholder="Artikel, Messe, Messestand oder Notiz suchen" aria-label="Verlauf durchsuchen">
+    <input class="grow" id="hQ" type="search" placeholder="Artikel, Messe oder Notiz suchen" aria-label="Verlauf durchsuchen">
     <select id="hTyp" aria-label="Art"><option value="">Alle Arten</option></select>
     <input id="hFrom" type="date" aria-label="ab Datum">
   </div>
@@ -440,7 +444,7 @@ const logMove=m=>db.collection('moves').add({t:Date.now(),by:S.me,notiz:'',from:
 
 /* ---------- routing ---------- */
 const VIEWS=['bestand','kalender','staende','lager','verlauf','import','einst'];
-function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v)||(S.can===false&&v!=='bestand'))v='bestand';
+function route(){let v=location.hash.slice(1);if(v==='staende')v='kalender';if(!VIEWS.includes(v)||(S.can===false&&v!=='bestand'))v='bestand';
   $$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v))}
 addEventListener('hashchange',route);
 function go(v){if(location.hash!=='#'+v)location.hash=v;else route()}
@@ -502,10 +506,14 @@ function renderCal(){if(S.can===false)return;const [y,m]=S.calM.split('-').map(N
   const ks=[...S.kunden.entries()].sort((a,b)=>a[1].name.localeCompare(b[1].name,'de'));$('#kLegend').innerHTML=ks.length?`<button type="button" class="kchip all ${S.kFilter?'':'on'}" data-kf="">Alle Kunden</button>`+ks.map(([id,k])=>`<button type="button" class="kchip ${S.kFilter===id?'on':''}" data-kf="${esc(id)}" style="--k:${esc(k.color)}">${esc(k.name)}</button>`).join(''):'<small>Noch keine Kunden. Lege sie über „Kunden“ an, dann erscheinen ihre Messen in ihrer Farbe.</small>';
   $('#cal').innerHTML=['Mo','Di','Mi','Do','Fr','Sa','So'].map(d=>`<div class="dh">${d}</div>`).join('')+ds.map((d,i)=>{const dow=i%7,list=evs.filter(([,l])=>l.von<=d&&d<=(l.bis||l.von));
     return `<div class="day ${+d.slice(5,7)!==m?'out':''} ${d===t?'today':''}" data-day="${d}"><span class="dn">${+d.slice(8)}</span>${list.map(([id,l])=>{const s=l.von===d||dow===0,e=(l.bis||l.von)===d||dow===6,c=col(id),pa=(l.bis||l.von)<t;return `<button type="button" class="ev ${s?'s':''} ${e?'e':''} ${isLight(c)?'lt':''} ${pa?'past':''}" data-mid="${esc(id)}" style="--c:${c}" title="${esc(l.name)}">${s?esc(l.name):'&nbsp;'}</button>`}).join('')}</div>`}).join('');
-  const ms=S.calM+'-01',me=S.calM+'-31',inM=events().filter(kf).filter(([,l])=>!l.von||(l.von<=me&&(l.bis||l.von)>=ms));
-  $('#mList').innerHTML=inM.length?inM.map(([id,l])=>{const bs=bksOf(id),pcs=bs.reduce((a,[,b])=>a+bkItems(b).reduce((s,x)=>s+(+x.qty||0),0),0),sh=bs.reduce((a,[bid,b])=>a+(b.ret?0:short(bid,b).length),0),open=bs.filter(([,b])=>bkStat(b)[0]==='Rückgabe offen').length;
-    const pa=l.von&&(l.bis||l.von)<t;return `<div class="mrow ${pa?'past':''}" data-mid="${esc(id)}" style="--c:${col(id)}"><span class="bar6"></span><div><h3>${esc(l.name)} ${kchip(l.kunde)}</h3><small>${range(l.von,l.bis)}${l.von?' · '+days(l.von,l.bis||l.von)+' Tage':''}${pa?' · vorbei':''}${l.ort?' · '+esc(l.ort):''}</small><div>${bs.map(([,b])=>`<span class="loc">${esc(setName(b.stand))}</span>`).join('')||'<small>noch kein Messestand eingeplant</small>'}</div></div>
-     <div style="text-align:right"><b class="big-n">${fmt(pcs)}</b><br><small>Stück</small>${sh?`<br><span class="badge b">${sh} Engpass</span>`:''}${open?`<br><span class="badge r">Rückgabe-Check offen</span>`:''}</div></div>`}).join(''):'<div class="empty"><p>Keine Messen in diesem Monat. Messen entstehen, wenn ihr einen Messestand mit Zeitraum anlegt.</p></div>'}
+  const all=events().filter(kf).filter(([,l])=>l.von),up=all.filter(([,l])=>(l.bis||l.von)>=t).sort((a,b)=>String(a[1].von).localeCompare(String(b[1].von))),past=all.filter(([,l])=>(l.bis||l.von)<t).sort((a,b)=>String(b[1].von).localeCompare(String(a[1].von)));
+  const linked=new Set([...S.bk.values()].map(b=>b.stand).filter(Boolean)),loose=S.kFilter?[]:[...S.sets.entries()].filter(([sid])=>!linked.has(sid));
+  const mrow=([id,l])=>{const bs=bksOf(id),pcs=bs.reduce((a,[,b])=>a+bkItems(b).reduce((s,x)=>s+(+x.qty||0),0),0),arts=new Set(bs.flatMap(([,b])=>bkItems(b).map(x=>x.id))).size,sh=bs.reduce((a,[bid,b])=>a+(b.ret?0:short(bid,b).length),0),st=bs[0]?bkStat(bs[0][1]):['geplant',''];
+    const pa=(l.bis||l.von)<t;return `<div class="mrow ${pa?'past':''}" data-mid="${esc(id)}" style="--c:${col(id)}"><span class="bar6"></span><div><h3>${esc(l.name)} ${kchip(l.kunde)}</h3><small>${range(l.von,l.bis)} · ${days(l.von,l.bis||l.von)} Tage${l.ort?' · '+esc(l.ort):''}</small><div><span class="badge ${st[1]}">${st[0]}</span>${sh?`<span class="badge b">${sh} Engpass</span>`:''}</div></div>
+     <div style="text-align:right"><b class="big-n">${fmt(pcs)}</b><br><small>Stück · ${fmt(arts)} Artikel</small></div></div>`};
+  $('#mList').innerHTML=(up.length?`<h3 class="mlh">Aktuell und geplant <small>${fmt(up.length)}</small></h3>${up.map(mrow).join('')}`:'<div class="empty"><p>Keine kommenden Messen. Lege über „Neue Messe“ die nächste an.</p></div>')
+    +(past.length?`<h3 class="mlh">Vergangen <small>${fmt(past.length)}</small></h3>${past.map(mrow).join('')}`:'')
+    +(loose.length?`<h3 class="mlh">Ohne Termin <small>${fmt(loose.length)}</small></h3>${loose.map(([sid,st])=>`<div class="mrow" data-sid="${esc(sid)}" style="--c:var(--line)"><span class="bar6"></span><div><h3>${esc(st.name)}</h3><small>Noch kein Zeitraum · über „Bearbeiten“ eintragen</small></div><div style="text-align:right"><b class="big-n">${fmt((st.items||[]).reduce((a,x)=>a+(+x.qty||0),0))}</b><br><small>Stück</small></div></div>`).join('')}`:'')}
 
 function renderUse(){if(S.can===false)return;const a=$('#uVon').value,b=$('#uBis').value,o=$('#uOut');if(!a||!b||b<a){o.innerHTML='<p class="hint">Zeitraum wählen.</p>';return}
   const ds=[];for(let d=a;d<=b&&ds.length<370;d=addD(d,1))ds.push(d);
@@ -537,7 +545,14 @@ async function saveMesse(f){const d=Object.fromEntries(new FormData(f)),id=dlgId
   try{await db.doc('locs/'+nid).set({name:d.name,art:'einsatz',von:d.von,bis:d.bis,ort:(d.ort||'').trim(),bem:(d.bem||'').trim(),kunde:d.kunde||''});
     if(id&&d.sync&&old&&(old.von!==d.von||old.bis!==d.bis))for(const [bid,b] of bksOf(id))if(!b.ret&&b.von===old.von&&b.bis===old.bis)await writeBk(bid,{...b,von:d.von,bis:d.bis});
     await waitFor(()=>S.locs.has(nid));toast('Messe gespeichert');if(afterNew){const cb=afterNew;afterNew=null;cb(nid)}else openMesse(nid)}catch(e){fail(e)}}
-function openMesse(id){const l=S.locs.get(id);if(!l)return $('#dlg').close();dlgKind='messe';dlgId=id;const bs=bksOf(id);
+async function openFair(mid){const l=S.locs.get(mid);if(!l)return;let e=bksOf(mid).find(([,b])=>b.stand&&S.sets.has(b.stand));
+  if(!e){try{const bs=bksOf(mid),sid=uid(),items=[];for(const [,b] of bs)for(const x of bkItems(b)){const y=items.find(i=>i.id===x.id);if(y)y.qty+=(+x.qty||0);else items.push({id:x.id,qty:+x.qty||0,grp:''})}
+      await db.doc('sets/'+sid).set({name:l.name,groups:[],items,adr:l.ort||'',bem:'',upd:Date.now()});
+      if(bs.length){const [bid,b]=bs.find(([,b])=>!b.ret)||bs[0];await writeBk(bid,{...b,stand:sid,items:b.ret?(b.items||[]):[]})}else await writeBk(uid(),{messe:mid,stand:sid,von:l.von,bis:l.bis||l.von,notiz:'',items:[],ret:false,by:S.me,t:Date.now()});
+      await db.doc('locs/'+mid).set({...l,stand:sid});await waitFor(()=>S.sets.has(sid));e=[null,{stand:sid}]}catch(err){return fail(err)}}
+  if($('#dlg').open)$('#dlg').close();S.openSet=e[1].stand;S.pickKat='';go('kalender');renderSets();scrollTo(0,0)}
+function openMesse(id){return openFair(id)}
+function openMesseDlg(id){const l=S.locs.get(id);if(!l)return $('#dlg').close();dlgKind='messe';dlgId=id;const bs=bksOf(id);
   $('#dlg .body').innerHTML=`<h2>${esc(l.name)}</h2>${l.kunde?'<div style="margin:2px 0 6px">'+kchip(l.kunde)+'</div>':''}<small>${range(l.von,l.bis)}${l.von?' · '+days(l.von,l.bis||l.von)+' Tage':''}${l.ort?' · '+esc(l.ort)+' · '+mapLink(l.ort):''}${l.bem?' · '+esc(l.bem):''}</small>
    <div class="row"><button type="button" class="pri" id="mAdd">Messestand einplanen</button><button type="button" id="mAddSingle">Einzelne Artikel einplanen</button><button type="button" class="ghost" id="mEdit">Messe bearbeiten</button></div>
    <h3>Eingeplant (${bs.length})</h3>
@@ -559,10 +574,10 @@ function drawBk(){dlgKind='bk';dlgId=null;const l=S.locs.get(BD.messe),ro=!!BD.r
    <form id="fBk" autocomplete="off"><div class="grid2" style="margin-top:14px"><label>Im Einsatz von <small>(inkl. Aufbau)</small><input id="bkVon" type="date" required value="${esc(BD.von)}" ${ro?'disabled':''}></label><label>bis <small>(inkl. Abbau)</small><input id="bkBis" type="date" required value="${esc(BD.bis)}" ${ro?'disabled':''}></label></div>
    ${live?'<p class="hint" style="margin:0 0 10px">Der Messestand ist als Ganzes eingeplant. Was ihr im Ordner hinzufügt, ändert oder entfernt, gilt automatisch für diesen Einsatz.</p>':''}
    ${ro||live?'':`<div class="inline" style="margin-bottom:10px"><input id="bkAdd" list="itemList" placeholder="Artikel hinzufügen" aria-label="Artikel hinzufügen"><input id="bkAddQ" type="number" min="1" step="1" value="1" style="max-width:90px" aria-label="Menge"><button type="button" id="bkAddB">Hinzufügen</button></div>`}
-   ${its.length?`<table id="bkItems"><thead><tr><th>Bild</th><th>Artikel</th><th class="num">Frei im Zeitraum</th><th>Menge</th><th></th></tr></thead><tbody>${rowsH}</tbody></table>`:`<p class="hint">${live?'Der Messestand-Ordner ist noch leer.':'Noch keine Artikel.'}</p>`}
+   ${its.length?`<table id="bkItems"><thead><tr><th>Bild</th><th>Artikel</th><th class="num">Frei im Zeitraum</th><th>Menge</th><th></th></tr></thead><tbody>${rowsH}</tbody></table>`:`<p class="hint">${live?'Die Messe hat noch keine Artikel.':'Noch keine Artikel.'}</p>`}
    ${sh?`<p class="hint" style="margin-top:10px;color:var(--warn)">${sh} Artikel sind im Zeitraum nicht in dieser Menge frei. Du kannst trotzdem speichern, die Engpässe bleiben rot markiert.</p>`:''}
    <label style="margin-top:12px">Notiz<input id="bkNote" value="${esc(BD.notiz||'')}" placeholder="Standnummer, Spedition, Ansprechpartner …" ${ro?'disabled':''}></label>
-   <div class="row">${ro?'<span class="badge ok">Rückgabe geprüft</span>':`<button class="pri">${BD.id?'Änderungen speichern':'Einplanen'}</button>`}${live?'<button type="button" id="bkFolder">Messestand-Ordner öffnen</button>':''}${BD.id||live?'<button type="button" id="bkPack">Packliste</button>':''}${BD.id&&!ro&&bkStat(BD)[0]!=='geplant'?'<button type="button" id="bkRet">Rückgabe-Check</button>':''}${BD.id?'<button type="button" class="ghost" id="bkDel">'+(ro?'Eintrag löschen':'Stornieren')+'</button>':''}<button type="button" class="ghost" id="bkBack">Zur Messe</button></div></form>`;
+   <div class="row">${ro?'<span class="badge ok">Rückgabe geprüft</span>':`<button class="pri">${BD.id?'Änderungen speichern':'Einplanen'}</button>`}${live?'<button type="button" id="bkFolder">Messe öffnen</button>':''}${BD.id||live?'<button type="button" id="bkPack">Packliste</button>':''}${BD.id&&!ro&&bkStat(BD)[0]!=='geplant'?'<button type="button" id="bkRet">Rückgabe-Check</button>':''}${BD.id?'<button type="button" class="ghost" id="bkDel">'+(ro?'Eintrag löschen':'Stornieren')+'</button>':''}<button type="button" class="ghost" id="bkBack">Zur Messe</button></div></form>`;
   if(!$('#dlg').open)$('#dlg').showModal()}
 async function saveBk(){syncBk();if(!BD.von||!BD.bis)return toast('Zeitraum angeben');if(BD.bis<BD.von)return toast('„bis“ liegt vor „von“');
   const live=!!BD.stand,items=live?[]:BD.items.filter(x=>x.qty>0);if(!live&&!items.length)return toast('Keine Artikel mit Menge');const id=BD.id||uid(),pcs=(live?bkItems(BD):items).reduce((a,x)=>a+x.qty,0),isNew=!BD.id;
@@ -573,7 +588,7 @@ function openRet(bid){const b=S.bk.get(bid);if(!b)return;dlgKind='ret';dlgId=bid
   const row=x=>{const it=S.items.get(x.id),q=+x.qty||0,c=chk[x.id]||{};return `<tr data-iid="${esc(x.id)}" data-q="${q}"><td>${thumb(it?.img,it?.name)}</td><td><b>${esc(it?.name||'(gelöscht)')}</b><br><small>${esc(it?.nr||'')}${it?' · '+esc(locName(it.home)||''):''}</small></td><td class="num"><b class="big-n">${fmt(q)}</b></td>
     <td><div class="inline rz"><input type="number" min="0" max="${q}" step="1" data-z value="${c.z??''}" placeholder="?" aria-label="Zurück"><button type="button" class="sm" data-full title="Vollständig zurück">✓ alle</button></div></td>
     <td><input type="number" min="0" max="${q}" step="1" data-d value="${c.d||''}" placeholder="0" aria-label="davon beschädigt" style="max-width:90px"></td><td class="num" data-m></td></tr>`};
-  $('#dlg .body').innerHTML=`<h2>Rückgabe-Check</h2><small>${esc(setName(b.stand))} · ${esc(locName(b.messe))} · ${range(b.von,b.bis)}</small>
+  $('#dlg .body').innerHTML=`<h2>Rückgabe-Check</h2><small>${esc(locName(b.messe)||setName(b.stand))}${b.stand&&setName(b.stand)!==locName(b.messe)?' · '+esc(setName(b.stand)):''} · ${range(b.von,b.bis)}</small>
    <p class="hint" style="margin-top:12px">Beim Auspacken für jeden Artikel eintragen, wie viele zurück sind und wie viele davon beschädigt. Was fehlt, rechnet die App aus. Du kannst zwischendurch speichern und später weitermachen.</p>
    <form id="fRet" autocomplete="off"><div class="row" style="margin:0 0 10px"><button type="button" id="retAll">Alles vollständig zurück</button><b id="retProg" class="retprog"></b></div>
    <div class="scroll"><table class="ret"><thead><tr><th>Bild</th><th>Artikel</th><th class="num">Mit</th><th>Zurück</th><th>davon beschädigt</th><th class="num">Fehlt</th></tr></thead><tbody>${bi.map(row).join('')}</tbody></table></div>
@@ -602,7 +617,7 @@ function renderSide(){const w=$('#side');if(!w)return;if(S.can===false){w.innerH
   const over=[...S.bk.entries()].filter(([,b])=>!b.ret&&(b.bis||b.von)>=t).map(([bid,b])=>[bid,b,short(bid,b).length]).filter(x=>x[2]).sort((a,b)=>String(a[1].von).localeCompare(String(b[1].von)));
   const nRep=r.filter(x=>repNeed(x.c)).length,nF=r.filter(x=>x.c.f>0).length,nMin=r.filter(lowStock).length;
   const si=(n,cls,title,sub,attr)=>`<button type="button" class="si" ${attr}><i class="n ${cls}">${n}</i><span><b>${title}</b>${sub?`<small>${sub}</small>`:''}</span></button>`;
-  const todo=[...rets.map(([bid,b])=>si('↩','r','Rückgabe-Check: '+esc(locName(b.messe)||'Messe'),esc(setName(b.stand))+' · vorbei seit '+fd(b.bis||b.von)+(b.chk?' · angefangen':''),`data-ret="${esc(bid)}"`)),
+  const todo=[...rets.map(([bid,b])=>si('↩','r','Rückgabe-Check: '+esc(locName(b.messe)||'Messe'),'vorbei seit '+fd(b.bis||b.von)+(b.chk?' · angefangen':''),`data-ret="${esc(bid)}"`)),
     ...over.map(([bid,b,n])=>si(fmt(n),'b','Engpass: '+esc(locName(b.messe)||'Messe'),n===1?'1 Artikel ist überbucht':n+' Artikel sind überbucht',`data-mid="${esc(b.messe)}"`)),
     nRep?si(fmt(nRep),'r','Reparaturbedarf',nRep===1?'1 Artikel beschädigt oder in Reparatur':nRep+' Artikel beschädigt oder in Reparatur','data-f="rep"'):'',
     nF?si(fmt(nF),'mi','Fehlt nach Messe',nF===1?'1 Artikel mit fehlenden Stücken':nF+' Artikel mit fehlenden Stücken','data-f="fehlt"'):'',
@@ -620,7 +635,7 @@ function renderExt(){const w=$('#extWrap');if(!w||S.can===false)return;const ks=
    <p class="hint" style="margin:10px 0 0">Sichtbar: ${fmt([...S.items.values()].filter(it=>extOk(it.kat)).length)} Artikel${Array.isArray(S.cfg.extKats)?'':' (Voreinstellung: alle Kategorien mit „Samsung“ im Namen)'}</p>`:'<p class="hint">Noch keine Kategorien.</p>'}
 function renderRetBanner(){const w=$('#retBanner');if(!w)return;if(S.can===false){w.innerHTML='';return}
   const l=[...S.bk.entries()].filter(([,b])=>bkStat(b)[0]==='Rückgabe offen').sort((a,b)=>String(a[1].bis).localeCompare(String(b[1].bis)));
-  w.innerHTML=l.length?`<div class="retban"><b>Rückgabe-Check offen</b><span>${l.length===1?'Diese Messe ist vorbei':'Diese Messen sind vorbei'}. Prüfe beim Auspacken, ob alles vollständig und heil zurück ist.</span><div class="row" style="margin:6px 0 0">${l.map(([bid,b])=>`<button type="button" class="sm" data-ret="${esc(bid)}">${esc(locName(b.messe)||'Messe')}${b.stand?' · '+esc(setName(b.stand)):''} <small>bis ${fd(b.bis||b.von)}${b.chk?' · angefangen':''}</small></button>`).join('')}</div></div>`:''}
+  w.innerHTML=l.length?`<div class="retban"><b>Rückgabe-Check offen</b><span>${l.length===1?'Diese Messe ist vorbei':'Diese Messen sind vorbei'}. Prüfe beim Auspacken, ob alles vollständig und heil zurück ist.</span><div class="row" style="margin:6px 0 0">${l.map(([bid,b])=>`<button type="button" class="sm" data-ret="${esc(bid)}">${esc(locName(b.messe)||'Messe')}${b.stand&&setName(b.stand)!==locName(b.messe)?' · '+esc(setName(b.stand)):''} <small>bis ${fd(b.bis||b.von)}${b.chk?' · angefangen':''}</small></button>`).join('')}</div></div>`:''}
 
 /* ---------- Packliste ---------- */
 const slug=t=>String(t||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'liste';
@@ -650,37 +665,38 @@ async function savePack(sid,bid){const st=sid?S.sets.get(sid):null,b=bid?S.bk.ge
 
 /* ---------- Messestände (Ordner) ---------- */
 function setNext(sid){const t=TODAY();return [...S.bk.values()].filter(b=>b.stand===sid&&!b.ret&&(b.bis||b.von)>=t).sort((a,b)=>a.von.localeCompare(b.von))[0]}
-function renderSets(){if(S.can===false)return;const w=$('#setWrap'),ae=document.activeElement;if(w.contains(ae)&&ae.matches('input,select')&&!(ae.id==='sAdd'&&!ae.value)){S.pending=true;return}S.pending=false;
+function renderSets(){if(S.can===false)return;const w=$('#setWrap'),ae=document.activeElement,on=!!(S.openSet&&S.sets.has(S.openSet));$('#calMain').hidden=on;w.hidden=!on;if(!on){w.innerHTML='';return}if(w.contains(ae)&&ae.matches('input,select')&&!(ae.id==='sAdd'&&!ae.value)){S.pending=true;return}S.pending=false;
   if(S.openSet&&S.sets.has(S.openSet)){const rf=ae?.id==='sAdd';renderSetPage(S.openSet);if(rf)$('#sAdd')?.focus();return}
   const ss=[...S.sets.entries()].sort((a,b)=>a[1].name.localeCompare(b[1].name,'de',{numeric:true}));
   w.innerHTML=`<div class="lhead"><h2>Messestände</h2><button type="button" class="pri" id="bNewSet">Neuer Messestand</button></div><p class="hint" style="margin:-4px 0 16px">Jeder Messestand ist ein Ordner mit allem, was dazugehört, auf Wunsch in Unterordnern. Eingeplant wird er für eine Messe im Kalender.</p>`+
    (ss.length?`<div class="fgrid">${ss.map(([id,st])=>{const its=st.items||[],nx=setNext(id),pcs=its.reduce((a,x)=>a+(+x.qty||0),0);return `<button type="button" class="folder" data-sid="${esc(id)}"><h3>${esc(st.name)}</h3><small>${fmt(its.length)} Artikel · ${fmt(pcs)} Stück${(st.groups||[]).length?' · '+st.groups.length+' Unterordner':''}</small><div class="strip">${its.slice(0,6).map(x=>{const it=S.items.get(x.id);return thumb(it?.img,it?.name)}).join('')}</div><small style="margin-top:auto">${nx?'Nächster Einsatz: '+esc(locName(nx.messe))+', '+range(nx.von,nx.bis):'Kein Einsatz geplant'}</small></button>`}).join('')}</div>`:'<div class="empty"><h2>Noch keine Messestände</h2><p>Lege einen Messestand an und füge alles hinzu, was dafür gebraucht wird, z. B. Theke, Stehtische, Rückwand, Beleuchtung.</p></div>')}
 function renderSetPage(id){const st=S.sets.get(id),w=$('#setWrap'),groups=st.groups||[],its=st.items||[],t=TODAY();
   const opts=(sel)=>`<option value="">Ohne Unterordner</option>`+groups.map(g=>opt(g,g,sel)).join('');
-  const row=x=>{const it=S.items.get(x.id),c=it?calc(it,x.id):{verf:0};return `<tr data-iid="${esc(x.id)}"><td>${thumb(it?.img,it?.name)}</td><td><b>${esc(it?.name||'(gelöscht)')}</b><br><small>${esc(it?.nr||'')}${it?.kat?' · '+esc(it.kat):''}</small></td><td class="num"><small>heute frei</small><br>${fmt(c.verf)}</td><td><input type="number" min="1" step="1" value="${esc(x.qty)}" data-qty aria-label="Menge"></td><td><select data-mv aria-label="Unterordner">${opts(x.grp||'')}</select></td><td style="text-align:right"><button type="button" class="ghost sm" data-rm aria-label="Entfernen">×</button></td></tr>`};
+  const fe=standBk(id)||[...S.bk.entries()].filter(([,b])=>b.stand===id).sort((a,b)=>String(b[1].von).localeCompare(String(a[1].von)))[0],fb=fe?.[1],fm=fb?S.locs.get(fb.messe):null;
+  const row=x=>{const it=S.items.get(x.id),c=it?calc(it,x.id):{verf:0},fr=fb&&!fb.ret?availIn(x.id,fb.von,fb.bis,fe[0]):c.verf,bad=fb&&!fb.ret&&+x.qty>fr;return `<tr data-iid="${esc(x.id)}" class="${bad?'short':''}"><td>${thumb(it?.img,it?.name)}</td><td><b>${esc(it?.name||'(gelöscht)')}</b><br><small>${esc(it?.nr||'')}${it?.kat?' · '+esc(it.kat):''}</small></td><td class="num"><small>${fb&&!fb.ret?'frei im Zeitraum':'heute frei'}</small><br>${bad?`<b style="color:var(--warn)">${fmt(fr)}</b>`:fmt(fr)}</td><td><input type="number" min="1" step="1" value="${esc(x.qty)}" data-qty aria-label="Menge"></td><td><select data-mv aria-label="Unterordner">${opts(x.grp||'')}</select></td><td style="text-align:right"><button type="button" class="ghost sm" data-rm aria-label="Entfernen">×</button></td></tr>`};
   const sec=(g)=>{const list=its.filter(x=>(x.grp||'')===g&&(g===''||groups.includes(g))||(g===''&&x.grp&&!groups.includes(x.grp)));if(g===''&&!list.length&&groups.length)return '';
     return `<div class="sub" data-grp="${esc(g)}"><header>${g?'<span class="ic"></span>':''}<h3>${g?esc(g):'Ohne Unterordner'}</h3><small>${fmt(list.length)} Artikel · ${fmt(list.reduce((a,x)=>a+(+x.qty||0),0))} Stück</small>${g?'<button type="button" class="ghost sm" data-gren>Umbenennen</button><button type="button" class="ghost sm" data-gdel>Ordner auflösen</button>':''}</header>
      ${list.length?`<div class="scroll"><table><tbody>${list.map(row).join('')}</tbody></table></div>`:'<p class="hint" style="margin:10px 14px">Leer. Wähle oben beim Hinzufügen diesen Unterordner.</p>'}</div>`};
   const bs=[...S.bk.entries()].filter(([,b])=>b.stand===id).sort((a,b)=>String(b[1].von).localeCompare(String(a[1].von)));
-  w.innerHTML=`<div class="crumb"><button type="button" data-up>Messestände</button><span>›</span><b>${esc(st.name)}</b></div>
-   <div class="lhead"><h2>${esc(st.name)}</h2><div class="row"><button type="button" class="pri" data-sbook ${its.length?'':'disabled'}>Für Messe einplanen</button><button type="button" data-spack ${its.length?'':'disabled'}>Packliste</button><button type="button" data-addgrp>Unterordner anlegen</button><button type="button" class="ghost" data-sren>Bearbeiten</button><button type="button" class="ghost" data-sdel>Löschen</button></div></div>
-   ${(()=>{const e=standBk(id),b=e?.[1],m=b?S.locs.get(b.messe):null,adr=st.adr||m?.ort||'';return (b||adr||m?.kunde)?`<p class="standinfo">${m?.kunde?kchip(m.kunde)+' ':''}${b?'<span>'+range(b.von,b.bis)+'</span>':''}${adr?'<span>'+esc(adr)+' · '+mapLink(adr)+'</span>':''}</p>`:''})()}
+  const fst=fb?bkStat(fb):null,fsh=fb&&!fb.ret?short(fe[0],fb).length:0;
+  w.innerHTML=`<div class="crumb"><button type="button" data-up>Kalender</button><span>›</span><b>${esc(st.name)}</b></div>
+   <div class="lhead"><h2>${esc(st.name)}</h2><div class="row">${fb&&!fb.ret&&fb.von<=t?`<button type="button" class="pri" data-sret>Rückgabe-Check</button>`:''}<button type="button" data-spack ${its.length?'':'disabled'}>Packliste</button><button type="button" data-addgrp>Unterordner anlegen</button><button type="button" class="ghost" data-sren>Bearbeiten</button><button type="button" class="ghost" data-sdel>Löschen</button></div></div>
+   ${(()=>{const adr=st.adr||fm?.ort||'';return `<p class="standinfo">${fm?.kunde?kchip(fm.kunde)+' ':''}${fb?'<span>'+range(fb.von,fb.bis)+' · '+days(fb.von,fb.bis||fb.von)+' Tage</span>':'<span class="hint">Noch kein Zeitraum – über „Bearbeiten“ eintragen, dann erscheint die Messe im Kalender.</span>'}${adr?'<span>'+esc(adr)+' · '+mapLink(adr)+'</span>':''}${fst?`<span class="badge ${fst[1]}">${fst[0]}</span>`:''}${fsh?`<span class="badge b">${fsh} Artikel überbucht</span>`:''}</p>`})()}
    ${st.bem?`<p class="hint">${esc(st.bem)}</p>`:''}
    <form class="addbar" id="sAddF" autocomplete="off"><input id="sAdd" list="itemList" placeholder="Artikel suchen" aria-label="Artikel hinzufügen"><input id="sAddQ" type="number" min="1" step="1" value="1" aria-label="Menge"><select id="sAddG" aria-label="In Unterordner">${opts(S.lastGrp||'')}</select><button class="pri">Hinzufügen</button></form>
    <div class="row" style="margin:-4px 0 8px"><select id="sKat" aria-label="Artikel aus Kategorie wählen" style="width:auto;max-width:320px"><option value="">Aus Kategorie wählen …</option>${kats().map(k=>opt(k,k,S.pickKat)).join('')}<option value="*"${S.pickKat==='*'?' selected':''}>Alle Artikel</option></select><button type="button" class="ghost sm" data-newitem>Neuen Artikel anlegen und hinzufügen</button><small>${fmt(its.length)} Artikel · ${fmt(its.reduce((a,x)=>a+(+x.qty||0),0))} Stück</small></div>${pickHtml(its)}
    ${sec('')}${groups.map(sec).join('')}
-   <h3 style="margin:28px 0 8px;font-size:20px">Einsätze</h3>
-   ${bs.length?`<table class="stack click"><thead><tr><th>Messe</th><th>Zeitraum</th><th>Status</th></tr></thead><tbody>${bs.map(([bid,b])=>{const [s2,cl]=bkStat(b);return `<tr data-bid="${esc(bid)}"><td><b>${esc(locName(b.messe)||'?')}</b></td><td>${range(b.von,b.bis)}</td><td><span class="badge ${cl}">${s2}</span></td></tr>`}).join('')}</tbody></table>`:'<p class="hint">Noch nie eingeplant.</p>'}`}
+   ${bs.length>1?`<h3 style="margin:28px 0 8px;font-size:20px">Alle Einsätze</h3><table class="stack click"><thead><tr><th>Messe</th><th>Zeitraum</th><th>Status</th></tr></thead><tbody>${bs.map(([bid,b])=>{const [s2,cl]=bkStat(b);return `<tr data-bid="${esc(bid)}"><td><b>${esc(locName(b.messe)||'?')}</b></td><td>${range(b.von,b.bis)}</td><td><span class="badge ${cl}">${s2}</span></td></tr>`}).join('')}</tbody></table>`:''}`}
 function pickHtml(its){if(!S.pickKat)return '';const k=S.pickKat,list=[...S.items.entries()].filter(([,it])=>k==='*'||it.kat===k).sort((a,b)=>String(a[1].nr).localeCompare(String(b[1].nr),'de',{numeric:true})),inSet=new Map(its.map(x=>[x.id,x.qty]));
   return `<div class="sub pick"><header><h3>${k==='*'?'Alle Artikel':esc(k)}</h3><small>${fmt(list.length)} Artikel · „+“ legt den Artikel in den oben gewählten Unterordner</small><button type="button" class="ghost sm" data-pclose>Schließen</button></header>
    <div style="max-height:440px;overflow:auto"><table><tbody>${list.map(([iid,it])=>{const c=calc(it,iid);return `<tr data-pid="${esc(iid)}"><td>${thumb(it.img,it.name)}</td><td><b>${esc(it.name)}</b><br><small>${esc(it.nr)}${k==='*'&&it.kat?' · '+esc(it.kat):''}</small></td><td class="num"><small>heute frei</small><br>${fmt(c.verf)}</td><td>${inSet.has(iid)?`<span class="badge ok">im Stand: ${fmt(inSet.get(iid))}</span>`:''}</td><td><input type="number" min="1" step="1" value="1" aria-label="Menge" style="max-width:80px"></td><td style="text-align:right"><button type="button" class="pri sm" data-padd aria-label="Hinzufügen">+</button></td></tr>`}).join('')||'<tr><td><small>Keine Artikel in dieser Kategorie.</small></td></tr>'}</tbody></table></div></div>`}
 async function saveSet(id,patch){const st=S.sets.get(id);if(!st)return;const nd={...st,...patch,upd:Date.now()};try{await db.doc('sets/'+id).set(nd);if(patch.items)for(const [bid,b] of S.bk)if(b.stand===id&&!b.ret)await db.doc('pubres/'+bid).set(pubresOf({...b,ret:false,items:nd.items||[]}))}catch(e){fail(e)}}
 const standBk=sid=>[...S.bk.entries()].filter(([,b])=>b.stand===sid&&!b.ret).sort((a,b)=>String(a[1].von).localeCompare(String(b[1].von)))[0];
 function setDialog(id){const st=id?S.sets.get(id):null;dlgKind='sedit';dlgId=id;const e=id?standBk(id):null,b=e?.[1],m=b?S.locs.get(b.messe):null;
-  $('#dlg .body').innerHTML=`<h2>${id?'Messestand bearbeiten':'Neuer Messestand'}</h2><form id="fSetName" autocomplete="off"><label>Name<input name="name" required value="${esc(st?.name||'')}" placeholder="z. B. Didacta 2027 Samsung"></label>
+  $('#dlg .body').innerHTML=`<h2>${id?'Messe bearbeiten':'Neue Messe'}</h2><form id="fSetName" autocomplete="off"><label>Name der Messe<input name="name" required value="${esc(st?.name||'')}" placeholder="z. B. Didacta 2027 Samsung"></label>
    <label>Kunde<select name="kunde">${kundeOpts(m?.kunde||'')}</select></label>
-   <div class="grid2"><label>von <small>(inkl. Aufbau)</small><input name="von" type="date" value="${esc(b?.von||'')}"></label><label>bis <small>(inkl. Abbau)</small><input name="bis" type="date" value="${esc(b?.bis||'')}"></label></div>
-   <p class="hint" style="margin-top:-4px">${b?'Änderungen am Zeitraum gelten für den Kalendereintrag.':'Mit Zeitraum erscheint der Stand sofort im Kalender. Ohne Zeitraum legst du nur den Ordner an.'}</p>
+   <div class="grid2"><label>von <small>(inkl. Aufbau)</small><input name="von" type="date" value="${esc(b?.von||'')}" ${id?'':'required'}></label><label>bis <small>(inkl. Abbau)</small><input name="bis" type="date" value="${esc(b?.bis||'')}" ${id?'':'required'}></label></div>
+   <p class="hint" style="margin-top:-4px">${b?'Änderungen gelten auch für den Kalendereintrag.':'Die Messe erscheint sofort im Kalender. Danach fügst du die Artikel hinzu.'}</p>
    <label>Adresse <small>(Messegelände, Straße, PLZ Ort, Halle / Stand)</small><input name="adr" value="${esc(st?.adr||m?.ort||'')}" placeholder="z. B. Messe Köln, Messeplatz 1, 50679 Köln, Halle 7 Stand B12" autocomplete="street-address"></label>
    <label>Bemerkung <small>(optional)</small><input name="bem" value="${esc(st?.bem||'')}" placeholder="Größe, Halle, Besonderheiten"></label>
    <div class="row"><button class="pri">${id?'Speichern':'Anlegen und öffnen'}</button></div></form>`;
@@ -735,12 +751,12 @@ function renderMoves(){const w=$('#hWrap');if(S.can===false){w.innerHTML='';retu
   const q=norm($('#hQ').value),ty=$('#hTyp').value,df=$('#hFrom').value?new Date($('#hFrom').value+'T00:00').getTime():0;
   const all=[...S.moves,...S.older].filter(m=>(!ty||m.typ===ty)&&(!df||m.t>=df)&&(!q||norm([m.nr,m.name,m.fromN,m.toN,m.notiz].join(' ')).includes(q)));
   if(!all.length){w.innerHTML='<div class="empty"><p>Noch keine Einträge'+(q||ty||df?' für diese Filter':'')+'.</p></div>';return}
-  w.innerHTML=`<table class="stack click"><thead><tr><th>Zeit</th><th>Art</th><th>Artikel / Messestand</th><th class="num">Menge</th><th>Von → Nach</th><th>Wer</th><th>Notiz</th></tr></thead><tbody>${all.slice(0,1000).map(m=>`<tr data-id="${esc(m.item||'')}"><td style="white-space:nowrap">${when(m.t)}</td><td><span class="tag ${esc(m.typ)}">${TYP[m.typ]||esc(m.typ)}</span></td><td>${m.nr?`<b>${esc(m.nr)}</b> `:''}${esc(m.name)}</td><td class="num">${m.typ==='korr'&&m.qty>0?'+':''}${fmt(m.qty)}</td><td>${esc(m.fromN||'–')} → ${esc(m.toN||'–')}</td><td>${esc(S.names[m.by]||'')}</td><td>${esc(m.notiz||'')}</td></tr>`).join('')}</tbody></table>`;
+  w.innerHTML=`<table class="stack click"><thead><tr><th>Zeit</th><th>Art</th><th>Artikel / Messe</th><th class="num">Menge</th><th>Von → Nach</th><th>Wer</th><th>Notiz</th></tr></thead><tbody>${all.slice(0,1000).map(m=>`<tr data-id="${esc(m.item||'')}"><td style="white-space:nowrap">${when(m.t)}</td><td><span class="tag ${esc(m.typ)}">${TYP[m.typ]||esc(m.typ)}</span></td><td>${m.nr?`<b>${esc(m.nr)}</b> `:''}${esc(m.name)}</td><td class="num">${m.typ==='korr'&&m.qty>0?'+':''}${fmt(m.qty)}</td><td>${esc(m.fromN||'–')} → ${esc(m.toN||'–')}</td><td>${esc(S.names[m.by]||'')}</td><td>${esc(m.notiz||'')}</td></tr>`).join('')}</tbody></table>`;
   loadNames(all.slice(0,1000).map(m=>m.by))}
 async function loadNames(ids){if(!user?.profiles)return;const need=[...new Set(ids.filter(i=>i&&!(i in S.names)))];if(!need.length)return;
   need.forEach(i=>S.names[i]='');try{const ps=await user.profiles(need);need.forEach(i=>S.names[i]=ps?.[i]?.name||'Jemand');renderMoves()}catch(e){}}
 
-function refreshDlg(){if(!$('#dlg').open||document.activeElement?.matches('#dlg input,#dlg select,#dlg textarea'))return;if(dlgKind==='kunden')openKunden();if(dlgKind==='item'&&dlgId)openItem(dlgId,true);if(dlgKind==='messe'&&dlgId)openMesse(dlgId)}
+function refreshDlg(){if(!$('#dlg').open||document.activeElement?.matches('#dlg input,#dlg select,#dlg textarea'))return;if(dlgKind==='kunden')openKunden();if(dlgKind==='item'&&dlgId)openItem(dlgId,true);if(dlgKind==='messe'&&dlgId)openMesseDlg(dlgId)}
 function renderAll(){S.resT=resOn(TODAY());renderStats();renderFilters();renderTable();renderCal();renderUse();renderSets();renderKats();renderLogo();renderLocs();renderBook(true);renderMoves();renderRetBanner();renderSide();renderExt();refreshDlg();syncPub()}
 
 /* ---------- Artikel-Dialog ---------- */
@@ -975,16 +991,16 @@ $('#useBox').addEventListener('change',e=>{if(e.target.id==='uVon'||e.target.id=
 $('#useBox').addEventListener('click',e=>{const u=e.target.closest('[data-u]');if(u)return setUse(u.dataset.u);const m=e.target.closest('[data-mid]');if(m)return openMesse(m.dataset.mid);const tr=e.target.closest('tr[data-id]');if(tr&&S.items.has(tr.dataset.id))openItem(tr.dataset.id)});
 $('#cKunden').onclick=openKunden;
 $('#kLegend').addEventListener('click',e=>{const b=e.target.closest('[data-kf]');if(!b)return;S.kFilter=b.dataset.kf;renderCal()});
-$('#cPrev').onclick=()=>shiftM(-1);$('#cNext').onclick=()=>shiftM(1);$('#cToday').onclick=()=>{S.calM=TODAY().slice(0,7);renderCal()};$('#cNew').onclick=()=>setDialog(null);
-$('#cal').addEventListener('click',e=>{const ev=e.target.closest('[data-mid]');if(ev)return openMesse(ev.dataset.mid);});
-$('#mList').addEventListener('click',e=>{const r=e.target.closest('[data-mid]');if(r)openMesse(r.dataset.mid)});
+$('#cPrev').onclick=()=>shiftM(-1);$('#cNext').onclick=()=>shiftM(1);$('#cToday').onclick=()=>{S.calM=TODAY().slice(0,7);renderCal()};$('#cNew').onclick=()=>setDialog(null);$('#nav a[href="#kalender"]').addEventListener('click',()=>{S.openSet=null;S.pickKat='';renderSets()});
+$('#cal').addEventListener('click',e=>{const ev=e.target.closest('[data-mid]');if(ev)return openFair(ev.dataset.mid);});
+$('#mList').addEventListener('click',e=>{const r=e.target.closest('[data-mid]');if(r)return openFair(r.dataset.mid);const s2=e.target.closest('[data-sid]');if(s2){S.openSet=s2.dataset.sid;S.pickKat='';renderSets();scrollTo(0,0)}});
 
 /* Messestände */
 $('#setWrap').addEventListener('click',async e=>{const t=e.target,id=S.openSet;
   if(t.closest('#bNewSet'))return setDialog(null);const f=t.closest('.folder');if(f){S.openSet=f.dataset.sid;return renderSets()}
   if(t.closest('[data-up]')){S.openSet=null;S.pickKat='';return renderSets()}if(!id)return;const st=S.sets.get(id);
-  if(t.closest('[data-sbook]'))return bookSetDialog(id);if(t.closest('[data-spack]'))return savePack(id,null);if(t.closest('[data-addgrp]'))return grpDialog(id,'');if(t.closest('[data-sren]'))return setDialog(id);
-  if(t.closest('[data-sdel]')){const b=t.closest('[data-sdel]');if([...S.bk.values()].some(x=>x.stand===id&&!x.ret))return toast('Der Messestand ist noch eingeplant. Erst die Einplanung im Kalender stornieren.');if(b.dataset.sure){await db.doc('sets/'+id).delete().catch(fail);S.openSet=null;renderSets();toast('Messestand gelöscht')}else{b.dataset.sure=1;b.textContent='Wirklich löschen?'}return}
+  if(t.closest('[data-sret]')){const e2=standBk(id);return e2&&openRet(e2[0])}if(t.closest('[data-spack]'))return savePack(id,null);if(t.closest('[data-addgrp]'))return grpDialog(id,'');if(t.closest('[data-sren]'))return setDialog(id);
+  if(t.closest('[data-sdel]')){const b=t.closest('[data-sdel]');if(b.dataset.sure){try{const bs=[...S.bk.entries()].filter(([,x])=>x.stand===id),ms=new Set(bs.map(([,x])=>x.messe));for(const [bid,x] of bs){await db.doc('bk/'+bid).delete();await db.doc('pubres/'+bid).delete().catch(()=>{});if(!x.ret)await logMove({typ:'storno',name:st?.name||'',qty:0,fromN:locName(x.messe),notiz:'Messe gelöscht'}).catch(()=>{})}for(const mid of ms){if(![...S.bk.entries()].some(([bid,x])=>x.messe===mid&&x.stand!==id))await db.doc('locs/'+mid).delete()}await db.doc('sets/'+id).delete();S.openSet=null;renderSets();toast('Messe gelöscht')}catch(err){fail(err)}}else{b.dataset.sure=1;b.textContent='Wirklich löschen? Auch der Kalendereintrag wird entfernt'}return}
   if(t.closest('[data-newitem]')){afterNew=async nid=>{const s2=S.sets.get(id);await saveSet(id,{items:[...(s2.items||[]),{id:nid,qty:1,grp:$('#sAddG')?.value||''}]});toast('Neuer Artikel ist im Messestand')};return openItem(null)}
   if(t.closest('[data-pclose]')){S.pickKat='';return renderSets()}
   if(t.closest('[data-padd]')){const pr=t.closest('tr[data-pid]'),iid=pr.dataset.pid,q=Math.max(1,Math.floor(+pr.querySelector('input').value||1)),g=$('#sAddG').value,items=(st.items||[]).map(x=>({...x})),x=items.find(i=>i.id===iid);if(x)x.qty=+x.qty+q;else items.push({id:iid,qty:q,grp:g});S.lastGrp=g;return saveSet(id,{items}).then(()=>toast(S.items.get(iid).name+' hinzugefügt'+(g?' → '+g:'')))}
@@ -1030,7 +1046,7 @@ $('#dlg').addEventListener('click',async e=>{const t=e.target;if(t===e.currentTa
   if(dlgKind==='medit'&&t.id==='mDel'){if(t.dataset.sure){try{await db.doc('locs/'+dlgId).delete();$('#dlg').close();toast('Messe gelöscht')}catch(err){fail(err)}}else{t.dataset.sure=1;t.textContent='Wirklich löschen?'}return}
   if(dlgKind==='bk'){if(t.id==='bkAddB'){syncBk();const iid=findItem($('#bkAdd').value),q=Math.max(1,Math.floor(+$('#bkAddQ').value||1));if(!iid)return toast('Artikel nicht gefunden');const x=BD.items.find(i=>i.id===iid);if(x)x.qty+=q;else BD.items.push({id:iid,qty:q});drawBk();return $('#bkAdd')?.focus()}
     const rm=t.closest('[data-bkrm]');if(rm){syncBk();BD.items=BD.items.filter(i=>i.id!==rm.closest('tr').dataset.iid);return drawBk()}
-    if(t.id==='bkFolder'){const sid=BD.stand;$('#dlg').close();S.openSet=sid;go('staende');renderSets();return}
+    if(t.id==='bkFolder'){const sid=BD.stand;$('#dlg').close();S.openSet=sid;go('kalender');renderSets();return}
     if(t.id==='bkRet')return openRet(BD.id);if(t.id==='bkPack'){syncBk();return savePack(BD.stand,BD.id)}if(t.id==='bkBack')return openMesse(BD.messe);
     if(t.id==='bkDel'){if(t.dataset.sure){const b=S.bk.get(BD.id),m=BD.messe;try{await delBk(BD.id);if(b&&!b.ret)await logMove({typ:'storno',name:setName(b.stand),qty:bkItems(b).reduce((a,x)=>a+(+x.qty||0),0),toN:locName(b.messe),notiz:range(b.von,b.bis)});toast('Storniert');openMesse(m)}catch(err){fail(err)}}else{t.dataset.sure=1;t.textContent='Wirklich?'}}return}});
 $('#dlg').addEventListener('change',e=>{if(dlgKind==='kunden'){const tr=e.target.closest('tr[data-kid]');if(tr){if(e.target.matches('.kcol'))saveKunde(tr.dataset.kid,{color:e.target.value});if(e.target.matches('.kname2')&&e.target.value.trim())saveKunde(tr.dataset.kid,{name:e.target.value.trim()})}return}
@@ -1044,9 +1060,9 @@ $('#dlg').addEventListener('submit',async e=>{const f=e.target;e.preventDefault(
   if(f.id==='fPick'){const d=Object.fromEntries(new FormData(f));return newBk(d.m,d.s)}
   if(f.id==='fSB'){const m=new FormData(f).get('m'),sid=dlgId;if(m==='__new'){afterNew=nid=>newBk(nid,sid);return openMesseEdit(null,'')}return newBk(m,sid)}
   if(f.id==='fSetName'){const d=Object.fromEntries(new FormData(f)),id=dlgId,nm=d.name.replace(/\s+/g,' ').trim();if(!nm)return;
-    if(d.von&&d.bis&&d.bis<d.von)return toast('„bis“ liegt vor „von“');if(!d.von&&d.bis)return toast('Bitte auch „von“ angeben');
+    if(!id&&!d.von)return toast('Bitte Zeitraum angeben');if(d.von&&d.bis&&d.bis<d.von)return toast('„bis“ liegt vor „von“');if(!d.von&&d.bis)return toast('Bitte auch „von“ angeben');
     const nid=id||uid(),st=id?S.sets.get(id):{groups:[],items:[]},bis=d.bis||d.von,e=id?standBk(id):null;
-    try{const adr=(d.adr||'').replace(/\s+/g,' ').trim();await db.doc('sets/'+nid).set({...st,name:nm,bem:(d.bem||'').trim(),adr,upd:Date.now()});await waitFor(()=>S.sets.has(nid));let msg=id?'Gespeichert':'Messestand angelegt';
+    try{const adr=(d.adr||'').replace(/\s+/g,' ').trim();await db.doc('sets/'+nid).set({...st,name:nm,bem:(d.bem||'').trim(),adr,upd:Date.now()});await waitFor(()=>S.sets.has(nid));let msg=id?'Gespeichert':'Messe angelegt';
       if(e){const [bid,b]=e,m=S.locs.get(b.messe);
         if(d.von&&(b.von!==d.von||b.bis!==bis))await writeBk(bid,{...b,von:d.von,bis});
         if(m&&m.auto&&m.stand===nid)await db.doc('locs/'+b.messe).set({...m,name:nm,von:d.von||m.von,bis:d.von?bis:m.bis,kunde:d.kunde||'',ort:adr});
@@ -1054,8 +1070,8 @@ $('#dlg').addEventListener('submit',async e=>{const f=e.target;e.preventDefault(
         if(d.von)msg+=' · Kalender: '+range(d.von,bis)}
       else if(d.von){let mid=findLoc(nm);if(mid&&!isEv(mid))return toast('Der Name ist schon ein Lagerraum – bitte anders benennen');
         if(!mid){mid=uid();await db.doc('locs/'+mid).set({name:nm,art:'einsatz',von:d.von,bis,ort:adr,bem:'',kunde:d.kunde||'',auto:true,stand:nid});await waitFor(()=>S.locs.has(mid))}else{const em=S.locs.get(mid),pt={};if(adr&&!em.ort)pt.ort=adr;if(d.kunde&&em.kunde!==d.kunde)pt.kunde=d.kunde;if(Object.keys(pt).length)await db.doc('locs/'+mid).set({...em,...pt})}
-        await writeBk(uid(),{messe:mid,stand:nid,von:d.von,bis,notiz:'',items:[],ret:false,by:S.me,t:Date.now()});await logMove({typ:'plan',name:nm,qty:0,toN:locName(mid),notiz:range(d.von,bis)});msg+=' und im Kalender eingetragen ('+range(d.von,bis)+')'}
-      $('#dlg').close();S.openSet=nid;go('staende');renderSets();toast(msg)}catch(err){fail(err)}return}
+        await writeBk(uid(),{messe:mid,stand:nid,von:d.von,bis,notiz:'',items:[],ret:false,by:S.me,t:Date.now()});await logMove({typ:'plan',name:nm,qty:0,toN:locName(mid),notiz:range(d.von,bis)});msg+=' ('+range(d.von,bis)+') – jetzt Artikel hinzufügen'}
+      $('#dlg').close();S.openSet=nid;go('kalender');renderSets();toast(msg)}catch(err){fail(err)}return}
   if(f.id==='fGrp'){const d=Object.fromEntries(new FormData(f)),sid=dlgId,st=S.sets.get(sid),nm=d.name.trim(),old=d.old;if(!nm||!st)return;const gs=st.groups||[];if(gs.includes(nm)&&nm!==old)return toast('Unterordner gibt es schon');
     await saveSet(sid,old?{groups:gs.map(g=>g===old?nm:g),items:(st.items||[]).map(x=>x.grp===old?{...x,grp:nm}:x)}:{groups:[...gs,nm]});S.lastGrp=nm;$('#dlg').close();toast(old?'Umbenannt':'Unterordner angelegt')}});
 $('#dlg').addEventListener('close',()=>{dlgId=null;dlgKind=null;BD=null;setTimeout(()=>{if(!$('#dlg').open)afterNew=null},0)});
@@ -1071,9 +1087,8 @@ const TOURS={
   {s:'#tblWrap tr.kh, #tblWrap h3.kh',t:'Nach Kategorien geordnet',b:'<p>Die Liste ist in Abschnitte je Kategorie geteilt, mit Kürzel und Anzahl.</p><p>Eine einzelne Kategorie wählt ihr oben im Filter „Kategorie“ aus. Dann zeigt die Liste nur diese.</p><p>Die Reihenfolge innerhalb einer Kategorie bestimmt ihr selbst: Artikel mit gedrückter linker Maustaste an die neue Stelle ziehen. Die Artikelnummern passen sich dabei fortlaufend an (SM-001, SM-002 …). Die Reihenfolge gilt für alle, auch für Externe.</p>'},
   {s:'.vt',t:'Liste oder Kacheln',b:'<p>Hier wechselt ihr zwischen der kompakten Liste und großen Bildkacheln. Die Seite merkt sich eure Wahl.</p><p>Gelb markierte Artikel sind zu mindestens 50 % im Einsatz. Farbige Abzeichen zeigen Schäden, Reparaturen und fehlende Stücke.</p>'},
   {s:'#tblWrap tbody tr[data-id], #tblWrap .tile',t:'Artikel öffnen',b:'<p>Ein Klick auf einen Artikel zeigt das Wichtigste auf einen Blick: Bild, Beschreibung, Mengen und wann er auf welcher Messe eingeplant ist.</p><p>Darunter lassen sich drei Bereiche aufklappen: <b>Schaden oder Reparatur</b> melden, <b>Stammdaten bearbeiten</b> (Nummer, Name, Kategorie, Lagerraum, Beschreibung, Bild) und der <b>Verlauf</b>.</p><p>Mit „‹ Vorheriger“ und „Nächster ›“ oder den Pfeiltasten blättert ihr durch die Artikel, ohne die Ansicht zu schließen.</p>'},
-  {s:'#nav a[href="#staende"]',t:'Messestände',b:'<p>Jeder Messestand ist ein Ordner mit allen Artikeln, die dafür gebraucht werden, auf Wunsch in Unterordnern wie Möbel oder Technik.</p><p>Beim Anlegen gebt ihr Name, Kunde, Zeitraum und Adresse an. Damit steht der Stand automatisch im Kalender. Artikel fügt ihr per Suche oder „Aus Kategorie wählen“ hinzu.</p>'},
-  {t:'Packen und Rückgabe',b:'<ol><li><b>Packliste:</b> Im Messestand oder in der Einplanung speichert „Packliste“ eine Liste zum Ausdrucken, sortiert nach Unterordner und Lagerraum, mit Kästchen für „Gepackt“ und „Zurück“.</li><li><b>Rückgabe-Check:</b> Ist die Messe vorbei, tragt ihr beim Auspacken je Artikel ein, wie viele zurück und wie viele beschädigt sind. Was fehlt, rechnet die App aus. Ein Zwischenstand lässt sich speichern.</li><li>Beim Abschließen werden beschädigte Stücke als „beschädigt“ und fehlende als „fehlt“ markiert. Bis sie geklärt sind, zählen sie nicht als verfügbar.</li></ol>'},
-  {s:'#nav a[href="#kalender"]',t:'Kalender',b:'<ul><li>Alle Messen im Monat, eingefärbt nach Kunde, vergangene ausgegraut</li><li>Über „Kunden“ legt ihr Kunden mit Farbe an</li><li>„Was ist im Einsatz?“ zeigt für jeden Zeitraum, was unterwegs ist und was frei bleibt</li><li>In jeder Messe findet ihr die Einplanungen mit Packliste und Rückgabe-Check</li></ul>'},
+  {t:'Packen und Rückgabe',b:'<ol><li><b>Packliste:</b> In jeder Messe speichert „Packliste“ eine Liste zum Ausdrucken, sortiert nach Unterordner und Lagerraum, mit Kästchen für „Gepackt“ und „Zurück“.</li><li><b>Rückgabe-Check:</b> Ist die Messe vorbei, tragt ihr beim Auspacken je Artikel ein, wie viele zurück und wie viele beschädigt sind. Was fehlt, rechnet die App aus. Ein Zwischenstand lässt sich speichern.</li><li>Beim Abschließen werden beschädigte Stücke als „beschädigt“ und fehlende als „fehlt“ markiert. Bis sie geklärt sind, zählen sie nicht als verfügbar.</li></ol>'},
+  {s:'#nav a[href="#kalender"]',t:'Kalender und Messen',b:'<ul><li>„Neue Messe“: Name, Kunde, Zeitraum und Adresse eintragen, schon steht sie im Kalender</li><li>Ein Klick auf eine Messe öffnet ihre Artikel. Dort fügt ihr Artikel per Suche oder „Aus Kategorie wählen“ hinzu, auf Wunsch in Unterordnern wie Möbel oder Technik</li><li>Pro Artikel seht ihr, wie viele im Zeitraum frei sind; Engpässe werden rot markiert</li><li>Unter dem Kalender stehen alle Messen, kommende zuerst. „Was ist im Einsatz?“ zeigt für jeden Zeitraum, was unterwegs ist</li></ul>'},
   {s:'#nav a[href="#lager"]',t:'Lager',b:'<p>Die Lagerräume und alle Bewegungen, die den Bestand selbst ändern: Eingang neuer Ware, Umlagern zwischen Räumen, Abgang und Inventur.</p><p>Jede Buchung landet im Verlauf, mit Person und Zeit.</p>'},
   {s:'#nav a[href="#einst"]',t:'Einstellungen',b:'<p>Hier ändert ihr den Namen der Liste und das Logo und verwaltet die Kategorien mit ihren Kürzeln für die Artikelnummern.</p><p>Dort legt ihr auch fest, welche Kategorien Externe über den Link sehen.</p><p>Unter „Import &amp; Export“ übernehmt ihr Daten aus FileMaker oder speichert den Bestand als PDF oder CSV.</p>'},
   {s:'#bTour',t:'Fertig!',b:'<p>Das waren die wichtigsten Funktionen. Über diesen Knopf startet ihr das Tutorial jederzeit wieder.</p>'}],
