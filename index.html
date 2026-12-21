@@ -837,7 +837,8 @@ function csv(){const q=v=>{const s=String(v??'');return /[;"\n\r]/.test(s)?'"'+s
   return '\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n')}
 $('#eCsv').onclick=()=>saveFile('bestandsliste-'+TODAY()+'.csv',csv());
 /* ---------- PDF ---------- */
-const PDFLIB=['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js'];
+const PDFLIB=[['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'],['https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js','https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js']];
+async function loadAny(urls){let err;for(const u of urls){try{await loadScript(u);return}catch(e){err=e}}throw err}
 const pdfT=v=>String(v??'').replace(/[\u2013\u2014\u2212]/g,'-').replace(/[\u201E\u201C\u201D\u00AB\u00BB]/g,'"').replace(/[\u2018\u2019\u201A]/g,"'").replace(/\u2026/g,'...').replace(/\u20AC/g,'EUR').replace(/[\u2022\u00B7]/g,'·').replace(/[^\n\x20-\x7E\u00A0-\u00FF]/g,'');
 function pdfKats(){const r=rows(),cnt=new Map;for(const x of r)cnt.set(x.kat||'',(cnt.get(x.kat||'')||0)+1);const ks=kats().filter(k=>cnt.has(k));if(cnt.has(''))ks.push('');return ks.map(k=>[k,cnt.get(k)])}
 function openPdf(){dlgKind='pdf';dlgId=null;const ks=pdfKats(),pre=new Set($('#fKat').value?[$('#fKat').value]:ks.map(([k])=>k)),hasImg=rows().some(r=>r.img);
@@ -852,7 +853,7 @@ async function imgData(id){const box=document.createElement('div');box.style.css
     const sc=Math.min(1,240/Math.max(im.naturalWidth,im.naturalHeight)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.naturalWidth*sc));cv.height=Math.max(1,Math.round(im.naturalHeight*sc));const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(im,0,0,cv.width,cv.height);return {d:cv.toDataURL('image/jpeg',.85),w:cv.width,h:cv.height}}catch(e){return null}finally{box.remove()}}
 async function makePdf(f){const sel=new Set($$('#fPdf input[name=k]:checked').map(i=>i.value)),withDesc=$('#fPdf [name=desc]')?.checked,withImg=!!$('#fPdf [name=img]')?.checked,msg=$('#pdfMsg'),btn=$('#pdfGo');
   if(!sel.size)return toast('Mindestens eine Kategorie wählen');btn.disabled=true;msg.textContent='PDF wird erstellt …';
-  try{if(!window.jspdf)for(const u of PDFLIB)await loadScript(u);const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'});if(typeof doc.autoTable!=='function')throw new Error('autotable');
+  try{if(!window.jspdf?.jsPDF?.API?.autoTable){try{if(!window.jspdf?.jsPDF)await loadAny(PDFLIB[0]);await loadAny(PDFLIB[1])}catch(_){throw Object.assign(new Error('lib'),{lib:1})}}const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'});if(typeof doc.autoTable!=='function')throw new Error('autotable');
     const ro=S.can===false,all=rows(),ks=pdfKats().map(([k])=>k).filter(k=>sel.has(k)),title=pdfT((S.cfg.title||'').trim()||'Bestandsliste Next'),stamp=new Date().toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'});
     const imgs=new Map;if(withImg){const ids=[...new Set(all.filter(r=>sel.has(r.kat||'')&&r.img).map(r=>r.img))];let n=0;for(const id of ids){msg.textContent=`Bilder werden geladen … ${++n} / ${ids.length}`;const d=await imgData(id);if(d)imgs.set(id,d)}}
     msg.textContent='PDF wird erstellt …';const M=12,W=210;let y=M,total=0;
@@ -863,19 +864,19 @@ async function makePdf(f){const sel=new Set($$('#fPdf input[name=k]:checked').ma
       if(y>270){doc.addPage();y=M}doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(17);doc.text(pdfT((k?katCode(k)+'  '+k:'Ohne Kategorie')),M,y+5);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(110);doc.text(pdfT(fmt(list.length)+' Artikel'),W-M,y+5,{align:'right'});y+=8;
       const body=list.map(r=>{const c=r.c,rep=ro?c.r:c.b+c.r,nm=pdfT(r.name)+(withDesc&&r.beschr?'\n'+pdfT(String(r.beschr).trim()):'');return [...(withImg?['']:[]),pdfT(r.nr),nm,...(ro?[]:[pdfT(locName(r.home)||'-')]),fmt(c.ges),fmt(c.verf),fmt(c.eins),rep?fmt(rep):'-']});
       const ic=withImg?0:-1,nameCol=withImg?2:1;
-      doc.autoTable({head,body,startY:y,margin:{left:M,right:M,top:M+4,bottom:14},theme:'grid',styles:{font:'helvetica',fontSize:8.5,cellPadding:1.6,textColor:20,lineColor:210,lineWidth:.15,valign:'middle',overflow:'linebreak'},headStyles:{fillColor:[241,241,241],textColor:60,fontStyle:'bold',lineColor:180},
+      doc.autoTable({head,body,startY:y,margin:{left:M,right:M,top:M+4,bottom:14},theme:'grid',rowPageBreak:'avoid',styles:{font:'helvetica',fontSize:8.5,cellPadding:1.6,textColor:20,lineColor:210,lineWidth:.15,valign:'middle',overflow:'linebreak'},headStyles:{fillColor:[241,241,241],textColor:60,fontStyle:'bold',lineColor:180},
         columnStyles:{...(withImg?{0:{cellWidth:15,minCellHeight:13}}:{}),[nameCol-1]:{cellWidth:19},[nameCol]:{cellWidth:'auto'},...(ro?{}:{[nameCol+1]:{cellWidth:28}}),[head[0].length-4]:{halign:'right',cellWidth:15},[head[0].length-3]:{halign:'right',cellWidth:17,fontStyle:'bold'},[head[0].length-2]:{halign:'right',cellWidth:17},[head[0].length-1]:{halign:'right',cellWidth:17}},
-        didParseCell:d=>{if(d.section==='head'&&d.column.index>=head[0].length-4)d.cell.styles.halign='right'},
+        didParseCell:d=>{if(d.section==='head'&&d.column.index>=head[0].length-4)d.cell.styles.halign='right';if(d.section==='body'&&d.column.index===nameCol)d.cell.styles.fontStyle='bold'},
         willDrawCell:d=>{if(d.section==='body'&&d.column.index===nameCol){d.cell.__t=d.cell.text;d.cell.text=[]}},
-        didDrawCell:d=>{if(d.section==='body'&&d.column.index===nameCol&&d.cell.__t){const r=list[d.row.index],t=d.cell.__t,fs=d.cell.styles.fontSize,lh=fs*doc.getLineHeightFactor()/72*25.4,pl=d.cell.padding('left'),w=d.cell.width-pl-d.cell.padding('right');
-          doc.setFontSize(fs);const nl=Math.min(t.length,doc.splitTextToSize(pdfT(r.name),w).length);let yy=d.cell.y+(d.cell.height-t.length*lh)/2+lh*.78;
+        didDrawCell:d=>{if(d.section==='body'&&d.column.index===nameCol&&d.cell.__t){const t=d.cell.__t,fs=d.cell.styles.fontSize,lh=fs*doc.getLineHeightFactor()/72*25.4,pl=d.cell.padding('left'),w=d.cell.width-pl-d.cell.padding('right');
+          doc.setFontSize(fs);doc.setFont('helvetica','bold');const nl=Math.min(t.length,doc.splitTextToSize(String(d.cell.raw||'').split('\n')[0],w).length);let yy=d.cell.y+(d.cell.height-t.length*lh)/2+lh*.78;
           t.forEach((ln,i)=>{const nm=i<nl;doc.setFont('helvetica',nm?'bold':'normal');doc.setTextColor(nm?20:105);doc.text(ln,d.cell.x+pl,yy);yy+=lh});doc.setFont('helvetica','normal');doc.setTextColor(20);return}
-        if(d.section==='body'&&d.column.index===ic){const r=list[d.row.index],im=r&&imgs.get(r.img);if(im){const s=Math.min((d.cell.width-2)/im.w,(d.cell.height-2)/im.h),w=im.w*s,h=im.h*s;doc.addImage(im.d,'JPEG',d.cell.x+(d.cell.width-w)/2,d.cell.y+(d.cell.height-h)/2,w,h)}}}});
+        if(d.section==='body'&&d.column.index===ic){const r=list[d.row.index],im=r&&r.img&&imgs.get(r.img);if(im){const s=Math.min((d.cell.width-2)/im.w,(d.cell.height-2)/im.h),w=im.w*s,h=im.h*s;doc.addImage(im.d,'JPEG',d.cell.x+(d.cell.width-w)/2,d.cell.y+(d.cell.height-h)/2,w,h)}}}});
       y=doc.lastAutoTable.finalY+8}
     const pages=doc.getNumberOfPages();for(let i=1;i<=pages;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(120);doc.text(title+' · '+pdfT(stamp),M,290);doc.text(`Seite ${i} von ${pages}`,W-M,290,{align:'right'})}
     const blob=doc.output('blob'),name='lagerliste-'+(ks.length===1?slug(ks[0]||'ohne-kategorie')+'-':'')+TODAY()+'.pdf';msg.textContent=`${fmt(total)} Artikel auf ${pages} Seite${pages>1?'n':''}`;
     if(await saveFile(name,blob)){toast('PDF gespeichert');$('#dlg').close()}}
-  catch(e){console.error(e);msg.textContent='Die PDF konnte nicht erstellt werden. Bitte Verbindung prüfen und erneut versuchen.'}finally{btn.disabled=false}}
+  catch(e){console.error(e);msg.textContent=e?.lib?'Das PDF-Modul konnte nicht geladen werden. Bitte Internetverbindung prüfen und erneut versuchen.':'Beim Erstellen der PDF ist ein Fehler aufgetreten ('+String(e?.message||e).slice(0,120)+'). Bitte Claude Bescheid geben.'}finally{btn.disabled=false}}
 $('#bPdf').onclick=openPdf;$('#ePdf').onclick=openPdf;
 $('#eCopy').onclick=async()=>{try{await navigator.clipboard.writeText(csv().slice(1));toast('Kopiert')}catch(e){toast('Kopieren nicht erlaubt')}};
 
